@@ -3,28 +3,33 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 > meshforge-sentinel@1.1.0 test
 > node --test test/*.test.mjs
 
-✔ autonomous monitor opens incident from live signal (1461.249122ms)
-✔ GitHub connector only reads administrator-configured commit list (2.000114ms)
+✔ autonomous monitor opens incident from live signal (1465.193884ms)
+✔ GitHub connector only reads administrator-configured commit list (2.202364ms)
+✔ no-code external inventory connection, correlated fault, approval interrupt, recovery and persistence (217.454554ms)
+✔ URL-only failures abstain; monitor uses GET and does not follow redirects (57.211573ms)
+✔ blocked routes, unsafe URLs and credential-bearing endpoints (11.847072ms)
+✔ automatic monitoring detects persistent external failure and deduplicates (514.62175ms)
+✔ HTTP onboarding API, reports, static workspace, no target mutation or resume endpoints (54.129824ms)
 ▶ live local platform and read-only investigator
-  ✔ healthy (74.842106ms)
-  ✔ schema (95.48581ms)
-  ✔ storage (133.105595ms)
-  ✔ credential (77.895137ms)
-  ✔ backlog (118.379936ms)
-  ✔ silent (48.758009ms)
-  ✔ unknown (45.328438ms)
-  ✔ transient (10.50126ms)
-  ✔ diagnosis abstains on unavailable evidence (47.823939ms)
-  ✔ read-only gateway and telemetry reject writes (3.893724ms)
-  ✔ revision changes require abstention (35.839892ms)
-  ✔ redesigned dashboard and separate operator assets (10.029748ms)
-  ✔ HTTP dashboard and history (3.681142ms)
-✔ live local platform and read-only investigator (765.558654ms)
-ℹ tests 16
+  ✔ healthy (87.331108ms)
+  ✔ schema (122.465405ms)
+  ✔ storage (148.827392ms)
+  ✔ credential (43.779683ms)
+  ✔ backlog (69.452578ms)
+  ✔ silent (58.928542ms)
+  ✔ unknown (45.069754ms)
+  ✔ transient (13.821998ms)
+  ✔ diagnosis abstains on unavailable evidence (47.556203ms)
+  ✔ read-only gateway and telemetry reject writes (4.277679ms)
+  ✔ revision changes require abstention (36.464868ms)
+  ✔ redesigned dashboard and separate operator assets (8.623698ms)
+  ✔ HTTP dashboard and history (8.30263ms)
+✔ live local platform and read-only investigator (739.399357ms)
+ℹ tests 21
 ℹ suites 0
-ℹ pass 16
+ℹ pass 21
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2313.388818
+ℹ duration_ms 2199.263315

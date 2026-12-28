@@ -5,3 +5,5 @@
 - Optional GitHub REST commit history; optional Prometheus scrape. No assertion of live API verification.
 - Audit trace JSON contains tool requests, retrieved evidence identifiers and summaries/check outcomes, not hidden model chain-of-thought. Approval packages are recommendations only and no investigated-system writes are performed by Sentinel.
 - Results: see evaluation/test-results.txt and generated scenario outputs. These are controlled lab tests, not benchmarks on unseen production incidents.
+
+- External application extension: Node HTTP/HTTPS GET probes, DNS validation/pinning, normalized JSON health/log/trace metadata and Prometheus text metrics, a separate compiled LangGraph workflow with native interrupt, and local profile/report persistence. The independent Inventory API demo uses a temporary JSON file as actual storage and an operator-only fault switch; no production access or third-party live deployments were used.

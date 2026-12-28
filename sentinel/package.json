@@ -11,7 +11,9 @@
     "test": "node --test test/*.test.mjs",
     "platform": "node platform.mjs",
     "sentinel": "node server.mjs",
-    "evaluate": "node scripts/generate-evaluation.mjs"
+    "evaluate": "node scripts/generate-evaluation.mjs",
+    "demo-app": "node scripts/demo-target.mjs",
+    "evaluate-external": "node scripts/generate-external-evaluation.mjs"
   },
   "dependencies": {
     "@langchain/langgraph": "1.8.2"
