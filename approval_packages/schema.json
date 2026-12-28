@@ -1,0 +1,35 @@
+{
+  "incidentId": "41bdeb4c-6e2d-4850-9704-67711d4c04ef",
+  "status": "AWAITING_HUMAN_APPROVAL",
+  "recommendation": "Restore a compatible field contract or introduce a backward-compatible mapping.",
+  "impact": "Expected scope: transform and its downstream shipment-processing dependencies; confirm affected records before any action.",
+  "risks": [
+    "An incorrect change can interrupt healthy traffic",
+    "Replay may duplicate shipments or miss records",
+    "Configuration or credential change may require coordinated rollout"
+  ],
+  "validation": [
+    "Reproduce the failure in a disposable test environment",
+    "Apply proposed change only through an authorized engineer in staging",
+    "Verify error count, output freshness, queue depth and representative trace completion",
+    "Check record counts and duplicate shipment identifiers before production approval"
+  ],
+  "rollback": [
+    "Capture the previous approved configuration or version",
+    "Plan a reversible deployment or configuration revert",
+    "Stop rollout if errors or data loss increase; reconcile records before replay"
+  ],
+  "evidenceIds": [
+    "E-logs-b2542b6041",
+    "E-config-30035aface",
+    "E-traces-b1e089735f",
+    "E-changes-2b32b3320c",
+    "E-code-9e058bbdb4"
+  ],
+  "confidence": {
+    "score": 100,
+    "level": "high",
+    "method": "Heuristic: 70% observed checks, 20% tool coverage, 10% hypothesis separation; not probability"
+  },
+  "execution": "PROHIBITED: no remediation execution tool or endpoint exists"
+}

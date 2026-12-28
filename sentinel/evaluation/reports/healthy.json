@@ -1,0 +1,354 @@
+{
+  "id": "f92f74ef-2331-4f2f-9389-ac3b79987e30",
+  "createdAt": "2026-12-27T11:18:58.990Z",
+  "status": "normal",
+  "detection": {
+    "incident": false,
+    "status": "normal",
+    "signals": [],
+    "windowStart": 7,
+    "sampleTicks": [
+      9,
+      10,
+      11
+    ],
+    "observed": {
+      "generated": 4,
+      "accepted": 4,
+      "stored": 4,
+      "errors": 0,
+      "backlog": 0,
+      "staleTicks": 0,
+      "deliveryRatio": 1,
+      "previousStoredPerTick": 4,
+      "baselineSampleCount": 6,
+      "throughputZScore": 0
+    },
+    "reason": "No persistent abnormal signal in evaluated metrics"
+  },
+  "hypotheses": [],
+  "confidence": {
+    "level": "none",
+    "score": 0,
+    "method": "Heuristic evidence support, not a calibrated probability"
+  },
+  "evidence": [
+    {
+      "id": "E-metrics-aff59af6c1",
+      "tool": "metrics",
+      "observedAt": "2026-12-27T11:18:59.037Z",
+      "digest": "aff59af6c1638b83799f122e1a3ecebaf84fb2c57ee241facf22fc547d7de5cd",
+      "data": {
+        "windowStart": 7,
+        "latestTick": 11,
+        "version": 2,
+        "samples": [
+          {
+            "tick": 1,
+            "timestamp": "2026-12-27T11:18:58.978Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 2,
+            "timestamp": "2026-12-27T11:18:58.978Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 3,
+            "timestamp": "2026-12-27T11:18:58.978Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 4,
+            "timestamp": "2026-12-27T11:18:58.979Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 5,
+            "timestamp": "2026-12-27T11:18:58.979Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 6,
+            "timestamp": "2026-12-27T11:18:58.979Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 7,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 8,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 9,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 10,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 11,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-27T11:18:59.010Z",
+      "agent": "Detection Agent",
+      "action": "tool_requested",
+      "detail": "metrics"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-27T11:18:59.037Z",
+      "agent": "Detection Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-metrics-aff59af6c1"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-27T11:18:59.042Z",
+      "agent": "Detection Agent",
+      "action": "signal_classified",
+      "detail": "normal"
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-27T11:18:59.043Z",
+      "agent": "Incident Coordinator",
+      "action": "review_mode",
+      "detail": "offline"
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-27T11:18:59.045Z",
+      "agent": "Incident Coordinator",
+      "action": "finished",
+      "detail": "normal"
+    }
+  ],
+  "rootCause": null,
+  "explanation": "No persistent abnormal signal in evaluated metrics",
+  "readOnly": true,
+  "aiReview": {
+    "mode": "offline",
+    "status": "not_requested"
+  },
+  "approvalPackage": null,
+  "graph": {
+    "runtime": "@langchain/langgraph",
+    "version": "1.8.2",
+    "threadId": "f92f74ef-2331-4f2f-9389-ac3b79987e30",
+    "visitedNodes": [
+      "collect",
+      "detect",
+      "review",
+      "package"
+    ],
+    "checkpointCount": 6,
+    "checkpointStorage": "MemorySaver (in-process; audit report persisted separately)",
+    "status": "completed",
+    "nextNodes": [],
+    "interrupts": []
+  },
+  "integrityDigest": "95b2a392a200ee925af39d31bf1143cbd39da9420676d583fab4c8d55536a46b"
+}

@@ -1,0 +1,34 @@
+{
+  "incidentId": "7f7feb6c-654d-4863-adee-c8ec5460d13c",
+  "status": "AWAITING_HUMAN_APPROVAL",
+  "recommendation": "Restore storage connectivity after verifying dependencies.",
+  "impact": "Expected scope: storage and its downstream shipment-processing dependencies; confirm affected records before any action.",
+  "risks": [
+    "An incorrect change can interrupt healthy traffic",
+    "Replay may duplicate shipments or miss records",
+    "Configuration or credential change may require coordinated rollout"
+  ],
+  "validation": [
+    "Reproduce the failure in a disposable test environment",
+    "Apply proposed change only through an authorized engineer in staging",
+    "Verify error count, output freshness, queue depth and representative trace completion",
+    "Check record counts and duplicate shipment identifiers before production approval"
+  ],
+  "rollback": [
+    "Capture the previous approved configuration or version",
+    "Plan a reversible deployment or configuration revert",
+    "Stop rollout if errors or data loss increase; reconcile records before replay"
+  ],
+  "evidenceIds": [
+    "E-logs-90c7fcc459",
+    "E-config-8fd065f151",
+    "E-traces-968ecaee2a",
+    "E-changes-a38a4561aa"
+  ],
+  "confidence": {
+    "score": 100,
+    "level": "high",
+    "method": "Heuristic: 70% observed checks, 20% tool coverage, 10% hypothesis separation; not probability"
+  },
+  "execution": "PROHIBITED: no remediation execution tool or endpoint exists"
+}

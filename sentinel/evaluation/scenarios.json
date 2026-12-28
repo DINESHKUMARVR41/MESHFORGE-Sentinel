@@ -1,0 +1,78 @@
+{
+  "mode": "controlled synthetic lab; real local pipeline execution; LangGraph.js; no LLM or external API",
+  "generatedAt": "2026-12-27T11:18:59.530Z",
+  "rows": [
+    {
+      "scenario": "healthy",
+      "outcome": "normal",
+      "cause": null,
+      "heuristicScore": 0,
+      "approval": false,
+      "graphStatus": "completed",
+      "checkpoints": 6
+    },
+    {
+      "scenario": "schema",
+      "outcome": "diagnosed",
+      "cause": "Incompatible shipment field contract",
+      "heuristicScore": 100,
+      "approval": true,
+      "graphStatus": "interrupted_at_human_approval",
+      "checkpoints": 18
+    },
+    {
+      "scenario": "storage",
+      "outcome": "diagnosed",
+      "cause": "Storage connection unavailable",
+      "heuristicScore": 100,
+      "approval": true,
+      "graphStatus": "interrupted_at_human_approval",
+      "checkpoints": 17
+    },
+    {
+      "scenario": "credential",
+      "outcome": "diagnosed",
+      "cause": "Ingestion credential rejected",
+      "heuristicScore": 100,
+      "approval": true,
+      "graphStatus": "interrupted_at_human_approval",
+      "checkpoints": 17
+    },
+    {
+      "scenario": "backlog",
+      "outcome": "diagnosed",
+      "cause": "Transformation capacity saturation",
+      "heuristicScore": 100,
+      "approval": true,
+      "graphStatus": "interrupted_at_human_approval",
+      "checkpoints": 17
+    },
+    {
+      "scenario": "silent",
+      "outcome": "diagnosed",
+      "cause": "Valid shipments discarded by filter",
+      "heuristicScore": 100,
+      "approval": true,
+      "graphStatus": "interrupted_at_human_approval",
+      "checkpoints": 17
+    },
+    {
+      "scenario": "unknown",
+      "outcome": "insufficient_evidence",
+      "cause": null,
+      "heuristicScore": 0,
+      "approval": false,
+      "graphStatus": "completed",
+      "checkpoints": 17
+    },
+    {
+      "scenario": "transient",
+      "outcome": "normal",
+      "cause": null,
+      "heuristicScore": 0,
+      "approval": false,
+      "graphStatus": "completed",
+      "checkpoints": 6
+    }
+  ]
+}

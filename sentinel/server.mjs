@@ -1,0 +1,39 @@
+import {fileURLToPath} from 'node:url';
+import {mkdir,readFile,writeFile,readdir} from 'node:fs/promises';
+import path from 'node:path';
+import {listen,json,html,body,safePost} from './http.mjs';
+import {gateway,detect,investigate} from './investigator.mjs';
+const here=path.dirname(fileURLToPath(import.meta.url));
+export async function startSentinel({port=Number(process.env.SENTINEL_PORT||8780),base=process.env.TELEMETRY_BASE||`http://127.0.0.1:${process.env.TELEMETRY_PORT||8781}`,dataDir=path.join(here,'data'),automatic=true,enableAI=true}={}){
+ await mkdir(dataDir,{recursive:true}); const get=gateway(base);
+ const clients=new Set();let running=false,latest=null,lastKey=null,monitorError=null;
+ function emit(type,payload){for(const res of clients)res.write(`event: ${type}\ndata: ${JSON.stringify(payload)}\n\n`)}
+ const existing=(await readdir(dataDir)).filter(x=>/^[a-f0-9-]{36}\.json$/.test(x));
+ const history=[];
+ for(const file of existing){try{const r=JSON.parse(await readFile(path.join(dataDir,file),'utf8'));history.push({id:r.id,createdAt:r.createdAt,status:r.status,rootCause:r.rootCause,confidence:r.confidence});}catch{}}
+ history.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+ if(history.length)try{latest=JSON.parse(await readFile(path.join(dataDir,history[0].id+'.json'),'utf8'));}catch{}
+ async function run(drill=false){
+  if(running)throw Error('Investigation already running');running=true;emit('start',{});
+  try{const result=await investigate({get,drill,enableAI,onEvent:event=>emit('event',event)});
+    await writeFile(path.join(dataDir,result.id+'.json'),JSON.stringify(result,null,2),{flag:'wx'});
+    latest=result;history.unshift({id:result.id,createdAt:result.createdAt,status:result.status,rootCause:result.rootCause,confidence:result.confidence});emit('result',result);return result;
+  }finally{running=false;emit('done',{});}
+ }
+ let server;
+ server=await listen(async(req,res)=>{
+  const u=new URL(req.url,'http://localhost'),p=u.pathname;
+  if(req.method==='GET'&&p==='/')return html(res,await readFile(path.join(here,'public/index.html'),'utf8'));
+  if(req.method==='GET'&&['/app.js','/style.css'].includes(p)){res.writeHead(200,{'Content-Type':p.endsWith('.js')?'text/javascript':'text/css','X-Content-Type-Options':'nosniff'});return res.end(await readFile(path.join(here,'public',p.slice(1))));}
+  if(req.method==='GET'&&p==='/api/state'){let snapshot=null,detection=null;try{snapshot=await get('metrics');detection=detect(snapshot);}catch(error){monitorError=error.message;}return json(res,200,{snapshot,detection,latest,running,monitorError,operatorUrl:`http://127.0.0.1:${process.env.OPERATOR_PORT||8782}`,llm:process.env.ENABLE_GROQ==='1'&&!!process.env.GROQ_API_KEY?'LangGraph.js · optional Groq review':'LangGraph.js · offline evidence engine'});}
+  if(req.method==='GET'&&p==='/api/history')return json(res,200,history);
+  if(req.method==='GET'&&p==='/api/events'){res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});res.write(': connected\n\n');clients.add(res);req.on('close',()=>clients.delete(res));return;}
+  const report=p.match(/^\/api\/reports\/([a-f0-9-]{36})(?:\/(approval|trace))?$/);
+  if(req.method==='GET'&&report){try{const value=JSON.parse(await readFile(path.join(dataDir,report[1]+'.json'),'utf8'));const output=report[2]==='approval'?value.approvalPackage:report[2]==='trace'?{incidentId:value.id,events:value.events,graph:value.graph,evidence:value.evidence.map(({id,tool,observedAt,digest})=>({id,tool,observedAt,digest})),integrityDigest:value.integrityDigest}:value;if(!output)return json(res,404,{error:'No approval package for this outcome'});res.setHeader('Content-Disposition',`attachment; filename="meshforge-${report[1]}${report[2]?'-'+report[2]:''}.json"`);return json(res,200,output);}catch{return json(res,404,{error:'Report unavailable'});}}
+  if(req.method==='POST'&&p==='/api/investigate'&&safePost(req,server.address().port)){if(running)return json(res,409,{error:'Investigation already running'});const input=await body(req);return json(res,200,await run(input.drill===true));}
+  return json(res,404,{error:'Unknown endpoint. No remediation execution endpoint exists.'});
+ },port);
+ const timer=automatic?setInterval(async()=>{if(running)return;try{const s=await get('metrics');monitorError=null;const d=detect(s);const key=`${s.version}:${s.windowStart}`;if(d.incident&&lastKey!==key){lastKey=key;await run();}}catch(err){monitorError=err.message;}},1200):null;
+ return {server,run,close:async()=>{clearInterval(timer);for(const res of clients)res.end();await new Promise(r=>server.close(r));}};
+}
+if(process.argv[1]===fileURLToPath(import.meta.url)){await startSentinel();console.log('Sentinel console started on http://127.0.0.1:'+(process.env.SENTINEL_PORT||8780));}

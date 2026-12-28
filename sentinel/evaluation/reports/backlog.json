@@ -1,0 +1,1626 @@
+{
+  "id": "df663672-ef0e-47d2-b8b2-cb082f6721db",
+  "createdAt": "2026-12-27T11:18:59.379Z",
+  "status": "diagnosed",
+  "detection": {
+    "incident": true,
+    "status": "incident",
+    "signals": [
+      "shipment_throughput_drop",
+      "growing_queue",
+      "statistical_throughput_drop"
+    ],
+    "windowStart": 27,
+    "sampleTicks": [
+      29,
+      30,
+      31
+    ],
+    "observed": {
+      "generated": 4,
+      "accepted": 4,
+      "stored": 1,
+      "errors": 0,
+      "backlog": 15,
+      "staleTicks": 0,
+      "deliveryRatio": 0.25,
+      "previousStoredPerTick": 4,
+      "baselineSampleCount": 10,
+      "throughputZScore": -6
+    },
+    "reason": "Persistent abnormal observations across a rolling window"
+  },
+  "hypotheses": [
+    {
+      "name": "Transformation capacity saturation",
+      "component": "transform",
+      "checks": [
+        {
+          "label": "Queue growth appears in logs",
+          "pass": true
+        },
+        {
+          "label": "Processing capacity is below observed arrivals",
+          "pass": true
+        },
+        {
+          "label": "Queue is increasing",
+          "pass": true
+        },
+        {
+          "label": "Capacity change recorded",
+          "pass": true
+        }
+      ],
+      "score": 4,
+      "total": 4,
+      "refs": [
+        "E-logs-96e2c70efd",
+        "E-config-06f986a71f",
+        "E-metrics-9eb045f490",
+        "E-changes-785e01a971"
+      ],
+      "explanation": "The transform worker cannot drain new arrivals; backlog and processing lag increase.",
+      "repair": "Review and increase transformation capacity or reduce upstream intake under an approved change."
+    },
+    {
+      "name": "Ingestion credential rejected",
+      "component": "producer",
+      "checks": [
+        {
+          "label": "Authentication rejections appear in logs",
+          "pass": false
+        },
+        {
+          "label": "Credential status is invalid",
+          "pass": false
+        },
+        {
+          "label": "Producer trace shows rejection",
+          "pass": false
+        },
+        {
+          "label": "Credential status changed",
+          "pass": true
+        }
+      ],
+      "score": 1,
+      "total": 4,
+      "refs": [
+        "E-logs-96e2c70efd",
+        "E-config-06f986a71f",
+        "E-traces-a731d45ccc",
+        "E-changes-785e01a971"
+      ],
+      "explanation": "The producer rejects shipments before they reach the transformation service.",
+      "repair": "Rotate or restore the authorized ingestion credential through the approved secret-management process."
+    },
+    {
+      "name": "Incompatible shipment field contract",
+      "component": "transform",
+      "checks": [
+        {
+          "label": "Missing-field errors were retrieved",
+          "pass": false
+        },
+        {
+          "label": "Producer field differs from consumer requirement",
+          "pass": false
+        },
+        {
+          "label": "Trace records a transform rejection",
+          "pass": false
+        },
+        {
+          "label": "A field contract change is recorded",
+          "pass": false
+        }
+      ],
+      "score": 0,
+      "total": 4,
+      "refs": [
+        "E-logs-96e2c70efd",
+        "E-config-06f986a71f",
+        "E-traces-a731d45ccc",
+        "E-changes-785e01a971",
+        "E-code-57849626bb"
+      ],
+      "explanation": "The producer and transformation contract disagree; downstream storage receives fewer valid records.",
+      "repair": "Restore a compatible field contract or introduce a backward-compatible mapping."
+    },
+    {
+      "name": "Storage connection unavailable",
+      "component": "storage",
+      "checks": [
+        {
+          "label": "Storage rejection appears in logs",
+          "pass": false
+        },
+        {
+          "label": "Storage configuration reports unavailable",
+          "pass": false
+        },
+        {
+          "label": "Storage trace failed after transformation",
+          "pass": false
+        },
+        {
+          "label": "Storage availability change recorded",
+          "pass": false
+        }
+      ],
+      "score": 0,
+      "total": 4,
+      "refs": [
+        "E-logs-96e2c70efd",
+        "E-config-06f986a71f",
+        "E-traces-a731d45ccc",
+        "E-changes-785e01a971"
+      ],
+      "explanation": "Valid transformed records cannot be stored.",
+      "repair": "Restore storage connectivity after verifying dependencies."
+    },
+    {
+      "name": "Valid shipments discarded by filter",
+      "component": "transform",
+      "checks": [
+        {
+          "label": "Filter drops recorded in logs",
+          "pass": false
+        },
+        {
+          "label": "Configuration shows discard-all filter",
+          "pass": false
+        },
+        {
+          "label": "Trace confirms dropped valid events",
+          "pass": false
+        },
+        {
+          "label": "Filter change recorded",
+          "pass": false
+        }
+      ],
+      "score": 0,
+      "total": 4,
+      "refs": [
+        "E-logs-96e2c70efd",
+        "E-config-06f986a71f",
+        "E-traces-a731d45ccc",
+        "E-changes-785e01a971"
+      ],
+      "explanation": "The transform filter discards valid records without a conventional error.",
+      "repair": "Restore the intended filter and test that valid shipments pass before replay planning."
+    }
+  ],
+  "confidence": {
+    "score": 100,
+    "level": "high",
+    "method": "Heuristic: 70% observed checks, 20% tool coverage, 10% hypothesis separation; not probability"
+  },
+  "evidence": [
+    {
+      "id": "E-metrics-9eb045f490",
+      "tool": "metrics",
+      "observedAt": "2026-12-27T11:18:59.384Z",
+      "digest": "9eb045f49024fde9e9ad629ae94e1e99d81f92232edeab5596952cd3953c5868",
+      "data": {
+        "windowStart": 27,
+        "latestTick": 31,
+        "version": 6,
+        "samples": [
+          {
+            "tick": 1,
+            "timestamp": "2026-12-27T11:18:58.978Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 2,
+            "timestamp": "2026-12-27T11:18:58.978Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 3,
+            "timestamp": "2026-12-27T11:18:58.978Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 4,
+            "timestamp": "2026-12-27T11:18:58.979Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 5,
+            "timestamp": "2026-12-27T11:18:58.979Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 6,
+            "timestamp": "2026-12-27T11:18:58.979Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 7,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 8,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 9,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 10,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 11,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 12,
+            "timestamp": "2026-12-27T11:18:59.059Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 1,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 13,
+            "timestamp": "2026-12-27T11:18:59.059Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 2,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 14,
+            "timestamp": "2026-12-27T11:18:59.059Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 3,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 15,
+            "timestamp": "2026-12-27T11:18:59.059Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 4,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 16,
+            "timestamp": "2026-12-27T11:18:59.059Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 5,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 17,
+            "timestamp": "2026-12-27T11:18:59.154Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 1,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 4
+              }
+            }
+          },
+          {
+            "tick": 18,
+            "timestamp": "2026-12-27T11:18:59.154Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 2,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 4
+              }
+            }
+          },
+          {
+            "tick": 19,
+            "timestamp": "2026-12-27T11:18:59.154Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 3,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 4
+              }
+            }
+          },
+          {
+            "tick": 20,
+            "timestamp": "2026-12-27T11:18:59.154Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 4,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 4
+              }
+            }
+          },
+          {
+            "tick": 21,
+            "timestamp": "2026-12-27T11:18:59.154Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 5,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 4
+              }
+            }
+          },
+          {
+            "tick": 22,
+            "timestamp": "2026-12-27T11:18:59.301Z",
+            "generated": 4,
+            "accepted": 0,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 1,
+            "services": {
+              "producer": {
+                "errors": 4
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 23,
+            "timestamp": "2026-12-27T11:18:59.301Z",
+            "generated": 4,
+            "accepted": 0,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 2,
+            "services": {
+              "producer": {
+                "errors": 4
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 24,
+            "timestamp": "2026-12-27T11:18:59.301Z",
+            "generated": 4,
+            "accepted": 0,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 3,
+            "services": {
+              "producer": {
+                "errors": 4
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 25,
+            "timestamp": "2026-12-27T11:18:59.301Z",
+            "generated": 4,
+            "accepted": 0,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 4,
+            "services": {
+              "producer": {
+                "errors": 4
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 26,
+            "timestamp": "2026-12-27T11:18:59.301Z",
+            "generated": 4,
+            "accepted": 0,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 5,
+            "services": {
+              "producer": {
+                "errors": 4
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 27,
+            "timestamp": "2026-12-27T11:18:59.377Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 3,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 28,
+            "timestamp": "2026-12-27T11:18:59.377Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 6,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 29,
+            "timestamp": "2026-12-27T11:18:59.377Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 9,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 30,
+            "timestamp": "2026-12-27T11:18:59.377Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 12,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 31,
+            "timestamp": "2026-12-27T11:18:59.377Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 15,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "E-logs-96e2c70efd",
+      "tool": "logs",
+      "observedAt": "2026-12-27T11:18:59.390Z",
+      "digest": "96e2c70efd51e160899d76a1b019c099acb3979c12d27a8c31dc9a667c8825ac",
+      "data": [
+        {
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "tick": 27,
+          "service": "transform",
+          "level": "warn",
+          "code": "QUEUE_GROWTH",
+          "message": "Queue length 3; processing capacity 1",
+          "traceId": null
+        },
+        {
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "tick": 28,
+          "service": "transform",
+          "level": "warn",
+          "code": "QUEUE_GROWTH",
+          "message": "Queue length 6; processing capacity 1",
+          "traceId": null
+        },
+        {
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "tick": 29,
+          "service": "transform",
+          "level": "warn",
+          "code": "QUEUE_GROWTH",
+          "message": "Queue length 9; processing capacity 1",
+          "traceId": null
+        },
+        {
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "tick": 30,
+          "service": "transform",
+          "level": "warn",
+          "code": "QUEUE_GROWTH",
+          "message": "Queue length 12; processing capacity 1",
+          "traceId": null
+        },
+        {
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "tick": 31,
+          "service": "transform",
+          "level": "warn",
+          "code": "QUEUE_GROWTH",
+          "message": "Queue length 15; processing capacity 1",
+          "traceId": null
+        }
+      ]
+    },
+    {
+      "id": "E-traces-a731d45ccc",
+      "tool": "traces",
+      "observedAt": "2026-12-27T11:18:59.394Z",
+      "digest": "a731d45ccc6a00c38184bc3067658f92fd6f418f9dc76cc1d1e0f1d7c044d440",
+      "data": [
+        {
+          "traceId": "99264515-45f7-41ed-b9a9-ef6d0d29f104",
+          "tick": 27,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "5ba67986-3d60-409e-a28a-06b430a3805d",
+          "tick": 27,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "bea2224e-3c58-422d-963c-bc142c16a657",
+          "tick": 27,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "90eac58e-b58a-4dc7-b781-a5c660a45a58",
+          "tick": 27,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "99264515-45f7-41ed-b9a9-ef6d0d29f104",
+          "tick": 27,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "transform",
+          "status": "ok",
+          "code": "TRANSFORMED"
+        },
+        {
+          "traceId": "99264515-45f7-41ed-b9a9-ef6d0d29f104",
+          "tick": 27,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "storage",
+          "status": "ok",
+          "code": "STORED"
+        },
+        {
+          "traceId": "0ffe0040-9867-47af-9640-ab7b30053348",
+          "tick": 28,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "a3fb8f8c-e8ea-4fc1-9835-3a319e82375f",
+          "tick": 28,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "06e71f28-c69c-4e55-b254-ca89f9d13d50",
+          "tick": 28,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "c9646e8f-0786-4aaf-a6c4-73575e451c64",
+          "tick": 28,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "5ba67986-3d60-409e-a28a-06b430a3805d",
+          "tick": 28,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "transform",
+          "status": "ok",
+          "code": "TRANSFORMED"
+        },
+        {
+          "traceId": "5ba67986-3d60-409e-a28a-06b430a3805d",
+          "tick": 28,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "storage",
+          "status": "ok",
+          "code": "STORED"
+        },
+        {
+          "traceId": "d3484c43-1034-480a-937a-015f2cd56327",
+          "tick": 29,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "faa0e2d5-08ae-4ee0-a443-6f6239776729",
+          "tick": 29,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "5e2304cb-da69-4f03-b53e-394e10f2414f",
+          "tick": 29,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "951f399d-4ee5-4e75-8d2b-d4865734e9f0",
+          "tick": 29,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "bea2224e-3c58-422d-963c-bc142c16a657",
+          "tick": 29,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "transform",
+          "status": "ok",
+          "code": "TRANSFORMED"
+        },
+        {
+          "traceId": "bea2224e-3c58-422d-963c-bc142c16a657",
+          "tick": 29,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "storage",
+          "status": "ok",
+          "code": "STORED"
+        },
+        {
+          "traceId": "43c391f9-4a97-4020-9275-b8aad8db9f67",
+          "tick": 30,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "9544a17b-b22b-487a-8662-5fac34ec3478",
+          "tick": 30,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "27d51b26-91d6-49fe-b8d5-2ee6d179ec72",
+          "tick": 30,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "9bc86b6e-ddb4-48dd-81d7-2a05084703f3",
+          "tick": 30,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "90eac58e-b58a-4dc7-b781-a5c660a45a58",
+          "tick": 30,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "transform",
+          "status": "ok",
+          "code": "TRANSFORMED"
+        },
+        {
+          "traceId": "90eac58e-b58a-4dc7-b781-a5c660a45a58",
+          "tick": 30,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "storage",
+          "status": "ok",
+          "code": "STORED"
+        },
+        {
+          "traceId": "2bb156bb-6255-4715-a6b1-4ab1da2bd95a",
+          "tick": 31,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "6376ad1d-c8bd-4f43-8ad8-4a4cc7b01162",
+          "tick": 31,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "8c76977a-d20b-493d-8882-b37d677bd7d0",
+          "tick": 31,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "a8d49d59-4ba7-4092-b057-09ea6f750a9b",
+          "tick": 31,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "producer",
+          "status": "ok",
+          "code": "INGESTED"
+        },
+        {
+          "traceId": "0ffe0040-9867-47af-9640-ab7b30053348",
+          "tick": 31,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "transform",
+          "status": "ok",
+          "code": "TRANSFORMED"
+        },
+        {
+          "traceId": "0ffe0040-9867-47af-9640-ab7b30053348",
+          "tick": 31,
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "service": "storage",
+          "status": "ok",
+          "code": "STORED"
+        }
+      ]
+    },
+    {
+      "id": "E-config-06f986a71f",
+      "tool": "config",
+      "observedAt": "2026-12-27T11:18:59.396Z",
+      "digest": "06f986a71f794743a519095fa65f167c70a8b9ec6cc990746d81cd4fc9a1259e",
+      "data": {
+        "revision": "lab-v6",
+        "components": {
+          "producer": {
+            "field": "shipment_id",
+            "credentialStatus": "valid",
+            "destinationConfigured": true
+          },
+          "transform": {
+            "requiredField": "shipment_id",
+            "capacity": 1,
+            "filter": "all"
+          },
+          "storage": {
+            "available": true
+          }
+        }
+      }
+    },
+    {
+      "id": "E-changes-785e01a971",
+      "tool": "changes",
+      "observedAt": "2026-12-27T11:18:59.400Z",
+      "digest": "785e01a971d52f8ba31f28e5b6aa3fbf3c34cf626fcd102517259c537dfa7025",
+      "data": [
+        {
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "tick": 26,
+          "component": "producer",
+          "key": "credential",
+          "before": "expired",
+          "after": "valid",
+          "revision": "lab-v6"
+        },
+        {
+          "timestamp": "2026-12-27T11:18:59.377Z",
+          "tick": 26,
+          "component": "transform",
+          "key": "capacity",
+          "before": 6,
+          "after": 1,
+          "revision": "lab-v6"
+        }
+      ]
+    },
+    {
+      "id": "E-topology-cec0f489fd",
+      "tool": "topology",
+      "observedAt": "2026-12-27T11:18:59.403Z",
+      "digest": "cec0f489fd26f83fd5d8cd535ead85eb84dcf582961c732f85dd10d43c15649b",
+      "data": {
+        "services": [
+          "producer",
+          "transform",
+          "storage"
+        ],
+        "edges": [
+          [
+            "producer",
+            "transform"
+          ],
+          [
+            "transform",
+            "storage"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E-code-57849626bb",
+      "tool": "code",
+      "observedAt": "2026-12-27T11:18:59.404Z",
+      "digest": "57849626bb91dcadfff38d79285e4a607025f0464a4d50295947ba806cb5a949",
+      "data": {
+        "revision": "lab-v6",
+        "contract": "Producer emits configured payload field; transform requires configured field; storage accepts valid transformed records only.",
+        "source": "platform.mjs",
+        "sourceExcerpts": [
+          "if(this.config.producer.credential!=='valid'){fail(id,'producer','AUTH_REJECTED','Ingestion rejected expired credential');continue;}",
+          "for(let i=0;i<this.config.transform.capacity&&this.queue.length;i++){",
+          "if(!Object.hasOwn(payload,this.config.transform.requiredField)){fail(id,'transform','REQUIRED_FIELD_MISSING',`Required field ${this.config.transform.requiredField}; fields present: ${Object.keys(payload).join(', ')}`);continue;}",
+          "if(!payload.destination){fail(id,'transform','INVALID_DESTINATION','Shipment destination is missing');continue;}",
+          "if(this.config.transform.filter==='discard'){this.log('transform','warn','FILTER_DROPPED','Filter discarded a valid shipment',id);trace(id,'transform','dropped','FILTER_DROPPED');continue;}",
+          "if(!this.config.storage.available){fail(id,'storage','STORE_UNAVAILABLE','Storage adapter rejected write because connection is unavailable');continue;}",
+          "configView(){return {revision:`lab-v${this.config.version}`,components:{producer:{field:this.config.producer.field,credentialStatus:this.config.producer.credential,destinationConfigured:Boolean(this.config.producer.destination)},transform:clone(this.config.transform),storage:clone(this.config.storage)}};}"
+        ],
+        "checks": [
+          "credential validation",
+          "required field validation",
+          "destination validation",
+          "filter application",
+          "storage availability"
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-27T11:18:59.381Z",
+      "agent": "Detection Agent",
+      "action": "tool_requested",
+      "detail": "metrics"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-27T11:18:59.384Z",
+      "agent": "Detection Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-metrics-9eb045f490"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-27T11:18:59.385Z",
+      "agent": "Detection Agent",
+      "action": "signal_classified",
+      "detail": "incident"
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-27T11:18:59.387Z",
+      "agent": "Investigation Coordinator",
+      "action": "plan",
+      "detail": {
+        "tools": [
+          "logs",
+          "traces",
+          "config",
+          "changes",
+          "topology",
+          "code"
+        ],
+        "mode": "offline"
+      }
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-27T11:18:59.389Z",
+      "agent": "Log Agent",
+      "action": "tool_requested",
+      "detail": "logs"
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-27T11:18:59.390Z",
+      "agent": "Log Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-logs-96e2c70efd"
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-12-27T11:18:59.393Z",
+      "agent": "Trace Agent",
+      "action": "tool_requested",
+      "detail": "traces"
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-12-27T11:18:59.394Z",
+      "agent": "Trace Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-traces-a731d45ccc"
+    },
+    {
+      "sequence": 9,
+      "timestamp": "2026-12-27T11:18:59.396Z",
+      "agent": "Change Intelligence Agent",
+      "action": "tool_requested",
+      "detail": "config"
+    },
+    {
+      "sequence": 10,
+      "timestamp": "2026-12-27T11:18:59.396Z",
+      "agent": "Change Intelligence Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-config-06f986a71f"
+    },
+    {
+      "sequence": 11,
+      "timestamp": "2026-12-27T11:18:59.398Z",
+      "agent": "Change Intelligence Agent",
+      "action": "tool_requested",
+      "detail": "changes"
+    },
+    {
+      "sequence": 12,
+      "timestamp": "2026-12-27T11:18:59.400Z",
+      "agent": "Change Intelligence Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-changes-785e01a971"
+    },
+    {
+      "sequence": 13,
+      "timestamp": "2026-12-27T11:18:59.402Z",
+      "agent": "Dependency Agent",
+      "action": "tool_requested",
+      "detail": "topology"
+    },
+    {
+      "sequence": 14,
+      "timestamp": "2026-12-27T11:18:59.403Z",
+      "agent": "Dependency Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-topology-cec0f489fd"
+    },
+    {
+      "sequence": 15,
+      "timestamp": "2026-12-27T11:18:59.404Z",
+      "agent": "Code Agent",
+      "action": "tool_requested",
+      "detail": "code"
+    },
+    {
+      "sequence": 16,
+      "timestamp": "2026-12-27T11:18:59.404Z",
+      "agent": "Code Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-code-57849626bb"
+    },
+    {
+      "sequence": 17,
+      "timestamp": "2026-12-27T11:18:59.406Z",
+      "agent": "Verification Agent",
+      "action": "tool_requested",
+      "detail": "config revision recheck"
+    },
+    {
+      "sequence": 18,
+      "timestamp": "2026-12-27T11:18:59.407Z",
+      "agent": "Verification Agent",
+      "action": "revision_observed",
+      "detail": "lab-v6"
+    },
+    {
+      "sequence": 19,
+      "timestamp": "2026-12-27T11:18:59.408Z",
+      "agent": "Root Cause Agent",
+      "action": "hypotheses_ranked",
+      "detail": [
+        {
+          "name": "Transformation capacity saturation",
+          "support": 4,
+          "total": 4
+        },
+        {
+          "name": "Ingestion credential rejected",
+          "support": 1,
+          "total": 4
+        },
+        {
+          "name": "Incompatible shipment field contract",
+          "support": 0,
+          "total": 4
+        },
+        {
+          "name": "Storage connection unavailable",
+          "support": 0,
+          "total": 4
+        },
+        {
+          "name": "Valid shipments discarded by filter",
+          "support": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "sequence": 20,
+      "timestamp": "2026-12-27T11:18:59.409Z",
+      "agent": "Counter-Evidence Agent",
+      "action": "alternatives_checked",
+      "detail": [
+        {
+          "name": "Transformation capacity saturation",
+          "missing": []
+        },
+        {
+          "name": "Ingestion credential rejected",
+          "missing": [
+            "Authentication rejections appear in logs",
+            "Credential status is invalid",
+            "Producer trace shows rejection"
+          ]
+        },
+        {
+          "name": "Incompatible shipment field contract",
+          "missing": [
+            "Missing-field errors were retrieved",
+            "Producer field differs from consumer requirement",
+            "Trace records a transform rejection",
+            "A field contract change is recorded"
+          ]
+        },
+        {
+          "name": "Storage connection unavailable",
+          "missing": [
+            "Storage rejection appears in logs",
+            "Storage configuration reports unavailable",
+            "Storage trace failed after transformation",
+            "Storage availability change recorded"
+          ]
+        },
+        {
+          "name": "Valid shipments discarded by filter",
+          "missing": [
+            "Filter drops recorded in logs",
+            "Configuration shows discard-all filter",
+            "Trace confirms dropped valid events",
+            "Filter change recorded"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 21,
+      "timestamp": "2026-12-27T11:18:59.411Z",
+      "agent": "Verification Agent",
+      "action": "diagnosis_supported",
+      "detail": "Transformation capacity saturation"
+    },
+    {
+      "sequence": 22,
+      "timestamp": "2026-12-27T11:18:59.412Z",
+      "agent": "Incident Coordinator",
+      "action": "review_mode",
+      "detail": "offline"
+    },
+    {
+      "sequence": 23,
+      "timestamp": "2026-12-27T11:18:59.413Z",
+      "agent": "Remediation Agent",
+      "action": "approval_package_prepared",
+      "detail": "AWAITING_HUMAN_APPROVAL"
+    },
+    {
+      "sequence": 24,
+      "timestamp": "2026-12-27T11:18:59.413Z",
+      "agent": "Incident Coordinator",
+      "action": "finished",
+      "detail": "Approval package prepared; stop before any change"
+    }
+  ],
+  "rootCause": "Transformation capacity saturation",
+  "explanation": "The transform worker cannot drain new arrivals; backlog and processing lag increase.",
+  "readOnly": true,
+  "aiReview": {
+    "mode": "offline",
+    "status": "not_requested"
+  },
+  "approvalPackage": {
+    "incidentId": "df663672-ef0e-47d2-b8b2-cb082f6721db",
+    "status": "AWAITING_HUMAN_APPROVAL",
+    "recommendation": "Review and increase transformation capacity or reduce upstream intake under an approved change.",
+    "impact": "Expected scope: transform and its downstream shipment-processing dependencies; confirm affected records before any action.",
+    "risks": [
+      "An incorrect change can interrupt healthy traffic",
+      "Replay may duplicate shipments or miss records",
+      "Configuration or credential change may require coordinated rollout"
+    ],
+    "validation": [
+      "Reproduce the failure in a disposable test environment",
+      "Apply proposed change only through an authorized engineer in staging",
+      "Verify error count, output freshness, queue depth and representative trace completion",
+      "Check record counts and duplicate shipment identifiers before production approval"
+    ],
+    "rollback": [
+      "Capture the previous approved configuration or version",
+      "Plan a reversible deployment or configuration revert",
+      "Stop rollout if errors or data loss increase; reconcile records before replay"
+    ],
+    "evidenceIds": [
+      "E-logs-96e2c70efd",
+      "E-config-06f986a71f",
+      "E-metrics-9eb045f490",
+      "E-changes-785e01a971"
+    ],
+    "confidence": {
+      "score": 100,
+      "level": "high",
+      "method": "Heuristic: 70% observed checks, 20% tool coverage, 10% hypothesis separation; not probability"
+    },
+    "execution": "PROHIBITED: no remediation execution tool or endpoint exists"
+  },
+  "graph": {
+    "runtime": "@langchain/langgraph",
+    "version": "1.8.2",
+    "threadId": "df663672-ef0e-47d2-b8b2-cb082f6721db",
+    "visitedNodes": [
+      "collect",
+      "detect",
+      "plan",
+      "collect",
+      "collect",
+      "collect",
+      "collect",
+      "collect",
+      "collect",
+      "revision",
+      "rank",
+      "counter_evidence",
+      "verify",
+      "review",
+      "package"
+    ],
+    "checkpointCount": 17,
+    "checkpointStorage": "MemorySaver (in-process; audit report persisted separately)",
+    "status": "interrupted_at_human_approval",
+    "nextNodes": [
+      "approval_gate"
+    ],
+    "interrupts": [
+      {
+        "id": "8d58b3ef5fa67c44f5fcabaf830e93a4",
+        "value": {
+          "incidentId": "df663672-ef0e-47d2-b8b2-cb082f6721db",
+          "status": "AWAITING_HUMAN_APPROVAL",
+          "recommendation": "Review and increase transformation capacity or reduce upstream intake under an approved change.",
+          "execution": "PROHIBITED"
+        }
+      }
+    ]
+  },
+  "integrityDigest": "24bb320738afceba1f7ffa963ad69147eaea41b11f3be9b66aec4ab34821122b"
+}

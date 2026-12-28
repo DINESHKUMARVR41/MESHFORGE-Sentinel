@@ -1,0 +1,19 @@
+{
+  "name": "meshforge-sentinel",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node --test test/*.test.mjs",
+    "platform": "node platform.mjs",
+    "sentinel": "node server.mjs",
+    "evaluate": "node scripts/generate-evaluation.mjs"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "1.8.2"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "scenario": "transient",
+  "incidentId": "412bc3b2-ddcc-4e86-a8ad-1047fb70aa0c",
+  "status": "normal",
+  "graph": {
+    "runtime": "@langchain/langgraph",
+    "version": "1.8.2",
+    "threadId": "412bc3b2-ddcc-4e86-a8ad-1047fb70aa0c",
+    "visitedNodes": [
+      "collect",
+      "detect",
+      "review",
+      "package"
+    ],
+    "checkpointCount": 6,
+    "checkpointStorage": "MemorySaver (in-process; audit report persisted separately)",
+    "status": "completed",
+    "nextNodes": [],
+    "interrupts": []
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-27T11:18:59.521Z",
+      "agent": "Detection Agent",
+      "action": "tool_requested",
+      "detail": "metrics"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-27T11:18:59.523Z",
+      "agent": "Detection Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-metrics-4592af6a7b"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-27T11:18:59.524Z",
+      "agent": "Detection Agent",
+      "action": "signal_classified",
+      "detail": "normal"
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-27T11:18:59.525Z",
+      "agent": "Incident Coordinator",
+      "action": "review_mode",
+      "detail": "offline"
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-27T11:18:59.526Z",
+      "agent": "Incident Coordinator",
+      "action": "finished",
+      "detail": "normal"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-metrics-4592af6a7b",
+      "tool": "metrics",
+      "digest": "4592af6a7bdbbf3ffa0056c6a39085d5f5600226287520ecef210f3fb574b7f1",
+      "observedAt": "2026-12-27T11:18:59.523Z"
+    }
+  ],
+  "hypotheses": [],
+  "confidence": {
+    "level": "none",
+    "score": 0,
+    "method": "Heuristic evidence support, not a calibrated probability"
+  },
+  "reportDigest": "6387ec0fb9f66991d78a926a37f415117e44241ded5ccaf7ad31f37235c15b9e"
+}

@@ -1,0 +1,503 @@
+{
+  "scenario": "silent",
+  "incidentId": "64dd060c-172d-4f23-a0f0-ee58abaab055",
+  "status": "diagnosed",
+  "graph": {
+    "runtime": "@langchain/langgraph",
+    "version": "1.8.2",
+    "threadId": "64dd060c-172d-4f23-a0f0-ee58abaab055",
+    "visitedNodes": [
+      "collect",
+      "detect",
+      "plan",
+      "collect",
+      "collect",
+      "collect",
+      "collect",
+      "collect",
+      "collect",
+      "revision",
+      "rank",
+      "counter_evidence",
+      "verify",
+      "review",
+      "package"
+    ],
+    "checkpointCount": 17,
+    "checkpointStorage": "MemorySaver (in-process; audit report persisted separately)",
+    "status": "interrupted_at_human_approval",
+    "nextNodes": [
+      "approval_gate"
+    ],
+    "interrupts": [
+      {
+        "id": "b484a5a7d8407e994791983a858bd5ec",
+        "value": {
+          "incidentId": "64dd060c-172d-4f23-a0f0-ee58abaab055",
+          "status": "AWAITING_HUMAN_APPROVAL",
+          "recommendation": "Restore the intended filter and test that valid shipments pass before replay planning.",
+          "execution": "PROHIBITED"
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-27T11:18:59.437Z",
+      "agent": "Detection Agent",
+      "action": "tool_requested",
+      "detail": "metrics"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-27T11:18:59.439Z",
+      "agent": "Detection Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-metrics-60ab1bc049"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-27T11:18:59.439Z",
+      "agent": "Detection Agent",
+      "action": "signal_classified",
+      "detail": "incident"
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-27T11:18:59.441Z",
+      "agent": "Investigation Coordinator",
+      "action": "plan",
+      "detail": {
+        "tools": [
+          "logs",
+          "traces",
+          "config",
+          "changes",
+          "topology",
+          "code"
+        ],
+        "mode": "offline"
+      }
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-27T11:18:59.441Z",
+      "agent": "Log Agent",
+      "action": "tool_requested",
+      "detail": "logs"
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-27T11:18:59.442Z",
+      "agent": "Log Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-logs-a7f0c7231f"
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-12-27T11:18:59.443Z",
+      "agent": "Trace Agent",
+      "action": "tool_requested",
+      "detail": "traces"
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-12-27T11:18:59.444Z",
+      "agent": "Trace Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-traces-755ab2e050"
+    },
+    {
+      "sequence": 9,
+      "timestamp": "2026-12-27T11:18:59.445Z",
+      "agent": "Change Intelligence Agent",
+      "action": "tool_requested",
+      "detail": "config"
+    },
+    {
+      "sequence": 10,
+      "timestamp": "2026-12-27T11:18:59.446Z",
+      "agent": "Change Intelligence Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-config-0ce863ea08"
+    },
+    {
+      "sequence": 11,
+      "timestamp": "2026-12-27T11:18:59.447Z",
+      "agent": "Change Intelligence Agent",
+      "action": "tool_requested",
+      "detail": "changes"
+    },
+    {
+      "sequence": 12,
+      "timestamp": "2026-12-27T11:18:59.448Z",
+      "agent": "Change Intelligence Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-changes-d707ec4235"
+    },
+    {
+      "sequence": 13,
+      "timestamp": "2026-12-27T11:18:59.449Z",
+      "agent": "Dependency Agent",
+      "action": "tool_requested",
+      "detail": "topology"
+    },
+    {
+      "sequence": 14,
+      "timestamp": "2026-12-27T11:18:59.450Z",
+      "agent": "Dependency Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-topology-cec0f489fd"
+    },
+    {
+      "sequence": 15,
+      "timestamp": "2026-12-27T11:18:59.451Z",
+      "agent": "Code Agent",
+      "action": "tool_requested",
+      "detail": "code"
+    },
+    {
+      "sequence": 16,
+      "timestamp": "2026-12-27T11:18:59.451Z",
+      "agent": "Code Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-code-be6f3d5aa4"
+    },
+    {
+      "sequence": 17,
+      "timestamp": "2026-12-27T11:18:59.453Z",
+      "agent": "Verification Agent",
+      "action": "tool_requested",
+      "detail": "config revision recheck"
+    },
+    {
+      "sequence": 18,
+      "timestamp": "2026-12-27T11:18:59.453Z",
+      "agent": "Verification Agent",
+      "action": "revision_observed",
+      "detail": "lab-v7"
+    },
+    {
+      "sequence": 19,
+      "timestamp": "2026-12-27T11:18:59.455Z",
+      "agent": "Root Cause Agent",
+      "action": "hypotheses_ranked",
+      "detail": [
+        {
+          "name": "Valid shipments discarded by filter",
+          "support": 4,
+          "total": 4
+        },
+        {
+          "name": "Transformation capacity saturation",
+          "support": 1,
+          "total": 4
+        },
+        {
+          "name": "Incompatible shipment field contract",
+          "support": 0,
+          "total": 4
+        },
+        {
+          "name": "Storage connection unavailable",
+          "support": 0,
+          "total": 4
+        },
+        {
+          "name": "Ingestion credential rejected",
+          "support": 0,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "sequence": 20,
+      "timestamp": "2026-12-27T11:18:59.456Z",
+      "agent": "Counter-Evidence Agent",
+      "action": "alternatives_checked",
+      "detail": [
+        {
+          "name": "Valid shipments discarded by filter",
+          "missing": []
+        },
+        {
+          "name": "Transformation capacity saturation",
+          "missing": [
+            "Queue growth appears in logs",
+            "Processing capacity is below observed arrivals",
+            "Queue is increasing"
+          ]
+        },
+        {
+          "name": "Incompatible shipment field contract",
+          "missing": [
+            "Missing-field errors were retrieved",
+            "Producer field differs from consumer requirement",
+            "Trace records a transform rejection",
+            "A field contract change is recorded"
+          ]
+        },
+        {
+          "name": "Storage connection unavailable",
+          "missing": [
+            "Storage rejection appears in logs",
+            "Storage configuration reports unavailable",
+            "Storage trace failed after transformation",
+            "Storage availability change recorded"
+          ]
+        },
+        {
+          "name": "Ingestion credential rejected",
+          "missing": [
+            "Authentication rejections appear in logs",
+            "Credential status is invalid",
+            "Producer trace shows rejection",
+            "Credential status changed"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 21,
+      "timestamp": "2026-12-27T11:18:59.457Z",
+      "agent": "Verification Agent",
+      "action": "diagnosis_supported",
+      "detail": "Valid shipments discarded by filter"
+    },
+    {
+      "sequence": 22,
+      "timestamp": "2026-12-27T11:18:59.458Z",
+      "agent": "Incident Coordinator",
+      "action": "review_mode",
+      "detail": "offline"
+    },
+    {
+      "sequence": 23,
+      "timestamp": "2026-12-27T11:18:59.459Z",
+      "agent": "Remediation Agent",
+      "action": "approval_package_prepared",
+      "detail": "AWAITING_HUMAN_APPROVAL"
+    },
+    {
+      "sequence": 24,
+      "timestamp": "2026-12-27T11:18:59.459Z",
+      "agent": "Incident Coordinator",
+      "action": "finished",
+      "detail": "Approval package prepared; stop before any change"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-metrics-60ab1bc049",
+      "tool": "metrics",
+      "digest": "60ab1bc049b134bbbb3c3fe23b70556e8039e27246a9cb0d5d92a38f54589194",
+      "observedAt": "2026-12-27T11:18:59.439Z"
+    },
+    {
+      "id": "E-logs-a7f0c7231f",
+      "tool": "logs",
+      "digest": "a7f0c7231f001bd202232e3eda97e14b3bb0bf4d5e456b96a426f4dd58d5e6ca",
+      "observedAt": "2026-12-27T11:18:59.442Z"
+    },
+    {
+      "id": "E-traces-755ab2e050",
+      "tool": "traces",
+      "digest": "755ab2e05088f716df2beaa775a82f6de3456cb72cd6b1471bef1820509e42a0",
+      "observedAt": "2026-12-27T11:18:59.444Z"
+    },
+    {
+      "id": "E-config-0ce863ea08",
+      "tool": "config",
+      "digest": "0ce863ea08886973feedd9e1207f1c8186a1806eab93a5c031e147dfc4ebcfeb",
+      "observedAt": "2026-12-27T11:18:59.446Z"
+    },
+    {
+      "id": "E-changes-d707ec4235",
+      "tool": "changes",
+      "digest": "d707ec4235a9478aed5ca9e01dfa5913c8f80e2dac6b3940f8e1f3122697d0a6",
+      "observedAt": "2026-12-27T11:18:59.448Z"
+    },
+    {
+      "id": "E-topology-cec0f489fd",
+      "tool": "topology",
+      "digest": "cec0f489fd26f83fd5d8cd535ead85eb84dcf582961c732f85dd10d43c15649b",
+      "observedAt": "2026-12-27T11:18:59.450Z"
+    },
+    {
+      "id": "E-code-be6f3d5aa4",
+      "tool": "code",
+      "digest": "be6f3d5aa48971823a7a6fad8554c8cf2f1e376cae949c8b2446b2230beb6859",
+      "observedAt": "2026-12-27T11:18:59.451Z"
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Valid shipments discarded by filter",
+      "component": "transform",
+      "checks": [
+        {
+          "label": "Filter drops recorded in logs",
+          "pass": true
+        },
+        {
+          "label": "Configuration shows discard-all filter",
+          "pass": true
+        },
+        {
+          "label": "Trace confirms dropped valid events",
+          "pass": true
+        },
+        {
+          "label": "Filter change recorded",
+          "pass": true
+        }
+      ],
+      "score": 4,
+      "total": 4,
+      "refs": [
+        "E-logs-a7f0c7231f",
+        "E-config-0ce863ea08",
+        "E-traces-755ab2e050",
+        "E-changes-d707ec4235"
+      ],
+      "explanation": "The transform filter discards valid records without a conventional error.",
+      "repair": "Restore the intended filter and test that valid shipments pass before replay planning."
+    },
+    {
+      "name": "Transformation capacity saturation",
+      "component": "transform",
+      "checks": [
+        {
+          "label": "Queue growth appears in logs",
+          "pass": false
+        },
+        {
+          "label": "Processing capacity is below observed arrivals",
+          "pass": false
+        },
+        {
+          "label": "Queue is increasing",
+          "pass": false
+        },
+        {
+          "label": "Capacity change recorded",
+          "pass": true
+        }
+      ],
+      "score": 1,
+      "total": 4,
+      "refs": [
+        "E-logs-a7f0c7231f",
+        "E-config-0ce863ea08",
+        "E-metrics-60ab1bc049",
+        "E-changes-d707ec4235"
+      ],
+      "explanation": "The transform worker cannot drain new arrivals; backlog and processing lag increase.",
+      "repair": "Review and increase transformation capacity or reduce upstream intake under an approved change."
+    },
+    {
+      "name": "Incompatible shipment field contract",
+      "component": "transform",
+      "checks": [
+        {
+          "label": "Missing-field errors were retrieved",
+          "pass": false
+        },
+        {
+          "label": "Producer field differs from consumer requirement",
+          "pass": false
+        },
+        {
+          "label": "Trace records a transform rejection",
+          "pass": false
+        },
+        {
+          "label": "A field contract change is recorded",
+          "pass": false
+        }
+      ],
+      "score": 0,
+      "total": 4,
+      "refs": [
+        "E-logs-a7f0c7231f",
+        "E-config-0ce863ea08",
+        "E-traces-755ab2e050",
+        "E-changes-d707ec4235",
+        "E-code-be6f3d5aa4"
+      ],
+      "explanation": "The producer and transformation contract disagree; downstream storage receives fewer valid records.",
+      "repair": "Restore a compatible field contract or introduce a backward-compatible mapping."
+    },
+    {
+      "name": "Storage connection unavailable",
+      "component": "storage",
+      "checks": [
+        {
+          "label": "Storage rejection appears in logs",
+          "pass": false
+        },
+        {
+          "label": "Storage configuration reports unavailable",
+          "pass": false
+        },
+        {
+          "label": "Storage trace failed after transformation",
+          "pass": false
+        },
+        {
+          "label": "Storage availability change recorded",
+          "pass": false
+        }
+      ],
+      "score": 0,
+      "total": 4,
+      "refs": [
+        "E-logs-a7f0c7231f",
+        "E-config-0ce863ea08",
+        "E-traces-755ab2e050",
+        "E-changes-d707ec4235"
+      ],
+      "explanation": "Valid transformed records cannot be stored.",
+      "repair": "Restore storage connectivity after verifying dependencies."
+    },
+    {
+      "name": "Ingestion credential rejected",
+      "component": "producer",
+      "checks": [
+        {
+          "label": "Authentication rejections appear in logs",
+          "pass": false
+        },
+        {
+          "label": "Credential status is invalid",
+          "pass": false
+        },
+        {
+          "label": "Producer trace shows rejection",
+          "pass": false
+        },
+        {
+          "label": "Credential status changed",
+          "pass": false
+        }
+      ],
+      "score": 0,
+      "total": 4,
+      "refs": [
+        "E-logs-a7f0c7231f",
+        "E-config-0ce863ea08",
+        "E-traces-755ab2e050",
+        "E-changes-d707ec4235"
+      ],
+      "explanation": "The producer rejects shipments before they reach the transformation service.",
+      "repair": "Rotate or restore the authorized ingestion credential through the approved secret-management process."
+    }
+  ],
+  "confidence": {
+    "score": 100,
+    "level": "high",
+    "method": "Heuristic: 70% observed checks, 20% tool coverage, 10% hypothesis separation; not probability"
+  },
+  "reportDigest": "3da8a54254df3ffc49892ffff5d05d135ccabe4031da4969924cdb777596b39b"
+}

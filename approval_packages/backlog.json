@@ -1,0 +1,34 @@
+{
+  "incidentId": "df663672-ef0e-47d2-b8b2-cb082f6721db",
+  "status": "AWAITING_HUMAN_APPROVAL",
+  "recommendation": "Review and increase transformation capacity or reduce upstream intake under an approved change.",
+  "impact": "Expected scope: transform and its downstream shipment-processing dependencies; confirm affected records before any action.",
+  "risks": [
+    "An incorrect change can interrupt healthy traffic",
+    "Replay may duplicate shipments or miss records",
+    "Configuration or credential change may require coordinated rollout"
+  ],
+  "validation": [
+    "Reproduce the failure in a disposable test environment",
+    "Apply proposed change only through an authorized engineer in staging",
+    "Verify error count, output freshness, queue depth and representative trace completion",
+    "Check record counts and duplicate shipment identifiers before production approval"
+  ],
+  "rollback": [
+    "Capture the previous approved configuration or version",
+    "Plan a reversible deployment or configuration revert",
+    "Stop rollout if errors or data loss increase; reconcile records before replay"
+  ],
+  "evidenceIds": [
+    "E-logs-96e2c70efd",
+    "E-config-06f986a71f",
+    "E-metrics-9eb045f490",
+    "E-changes-785e01a971"
+  ],
+  "confidence": {
+    "score": 100,
+    "level": "high",
+    "method": "Heuristic: 70% observed checks, 20% tool coverage, 10% hypothesis separation; not probability"
+  },
+  "execution": "PROHIBITED: no remediation execution tool or endpoint exists"
+}

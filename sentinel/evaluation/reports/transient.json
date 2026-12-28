@@ -1,0 +1,992 @@
+{
+  "id": "412bc3b2-ddcc-4e86-a8ad-1047fb70aa0c",
+  "createdAt": "2026-12-27T11:18:59.520Z",
+  "status": "normal",
+  "detection": {
+    "incident": false,
+    "status": "normal",
+    "signals": [],
+    "windowStart": 42,
+    "sampleTicks": [
+      44,
+      45,
+      46
+    ],
+    "observed": {
+      "generated": 4,
+      "accepted": 4,
+      "stored": 4,
+      "errors": 0,
+      "backlog": 0,
+      "staleTicks": 0,
+      "deliveryRatio": 1,
+      "previousStoredPerTick": 4,
+      "baselineSampleCount": 5,
+      "throughputZScore": 0
+    },
+    "reason": "No persistent abnormal signal in evaluated metrics"
+  },
+  "hypotheses": [],
+  "confidence": {
+    "level": "none",
+    "score": 0,
+    "method": "Heuristic evidence support, not a calibrated probability"
+  },
+  "evidence": [
+    {
+      "id": "E-metrics-4592af6a7b",
+      "tool": "metrics",
+      "observedAt": "2026-12-27T11:18:59.523Z",
+      "digest": "4592af6a7bdbbf3ffa0056c6a39085d5f5600226287520ecef210f3fb574b7f1",
+      "data": {
+        "windowStart": 42,
+        "latestTick": 46,
+        "version": 9,
+        "samples": [
+          {
+            "tick": 7,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 8,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 9,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 10,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 11,
+            "timestamp": "2026-12-27T11:18:58.985Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 12,
+            "timestamp": "2026-12-27T11:18:59.059Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 1,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 13,
+            "timestamp": "2026-12-27T11:18:59.059Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 2,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 14,
+            "timestamp": "2026-12-27T11:18:59.059Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 3,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 15,
+            "timestamp": "2026-12-27T11:18:59.059Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 4,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 16,
+            "timestamp": "2026-12-27T11:18:59.059Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 5,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 17,
+            "timestamp": "2026-12-27T11:18:59.154Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 1,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 4
+              }
+            }
+          },
+          {
+            "tick": 18,
+            "timestamp": "2026-12-27T11:18:59.154Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 2,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 4
+              }
+            }
+          },
+          {
+            "tick": 19,
+            "timestamp": "2026-12-27T11:18:59.154Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 3,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 4
+              }
+            }
+          },
+          {
+            "tick": 20,
+            "timestamp": "2026-12-27T11:18:59.154Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 4,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 4
+              }
+            }
+          },
+          {
+            "tick": 21,
+            "timestamp": "2026-12-27T11:18:59.154Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 5,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 4
+              }
+            }
+          },
+          {
+            "tick": 22,
+            "timestamp": "2026-12-27T11:18:59.301Z",
+            "generated": 4,
+            "accepted": 0,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 1,
+            "services": {
+              "producer": {
+                "errors": 4
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 23,
+            "timestamp": "2026-12-27T11:18:59.301Z",
+            "generated": 4,
+            "accepted": 0,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 2,
+            "services": {
+              "producer": {
+                "errors": 4
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 24,
+            "timestamp": "2026-12-27T11:18:59.301Z",
+            "generated": 4,
+            "accepted": 0,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 3,
+            "services": {
+              "producer": {
+                "errors": 4
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 25,
+            "timestamp": "2026-12-27T11:18:59.301Z",
+            "generated": 4,
+            "accepted": 0,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 4,
+            "services": {
+              "producer": {
+                "errors": 4
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 26,
+            "timestamp": "2026-12-27T11:18:59.301Z",
+            "generated": 4,
+            "accepted": 0,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 5,
+            "services": {
+              "producer": {
+                "errors": 4
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 27,
+            "timestamp": "2026-12-27T11:18:59.377Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 3,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 28,
+            "timestamp": "2026-12-27T11:18:59.377Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 6,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 29,
+            "timestamp": "2026-12-27T11:18:59.377Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 9,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 30,
+            "timestamp": "2026-12-27T11:18:59.377Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 12,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 31,
+            "timestamp": "2026-12-27T11:18:59.377Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 15,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 32,
+            "timestamp": "2026-12-27T11:18:59.436Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 1,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 33,
+            "timestamp": "2026-12-27T11:18:59.436Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 2,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 34,
+            "timestamp": "2026-12-27T11:18:59.436Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 3,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 35,
+            "timestamp": "2026-12-27T11:18:59.436Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 4,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 36,
+            "timestamp": "2026-12-27T11:18:59.436Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 5,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 37,
+            "timestamp": "2026-12-27T11:18:59.478Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 1,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 38,
+            "timestamp": "2026-12-27T11:18:59.478Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 2,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 39,
+            "timestamp": "2026-12-27T11:18:59.478Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 3,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 40,
+            "timestamp": "2026-12-27T11:18:59.478Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 4,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 41,
+            "timestamp": "2026-12-27T11:18:59.478Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 0,
+            "stored": 0,
+            "errors": 4,
+            "backlog": 0,
+            "staleTicks": 5,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 4
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 42,
+            "timestamp": "2026-12-27T11:18:59.520Z",
+            "generated": 1,
+            "accepted": 1,
+            "transformed": 1,
+            "stored": 1,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 43,
+            "timestamp": "2026-12-27T11:18:59.520Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 44,
+            "timestamp": "2026-12-27T11:18:59.520Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 45,
+            "timestamp": "2026-12-27T11:18:59.520Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          },
+          {
+            "tick": 46,
+            "timestamp": "2026-12-27T11:18:59.520Z",
+            "generated": 4,
+            "accepted": 4,
+            "transformed": 4,
+            "stored": 4,
+            "errors": 0,
+            "backlog": 0,
+            "staleTicks": 0,
+            "services": {
+              "producer": {
+                "errors": 0
+              },
+              "transform": {
+                "errors": 0
+              },
+              "storage": {
+                "errors": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-27T11:18:59.521Z",
+      "agent": "Detection Agent",
+      "action": "tool_requested",
+      "detail": "metrics"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-27T11:18:59.523Z",
+      "agent": "Detection Agent",
+      "action": "evidence_retrieved",
+      "detail": "E-metrics-4592af6a7b"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-27T11:18:59.524Z",
+      "agent": "Detection Agent",
+      "action": "signal_classified",
+      "detail": "normal"
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-27T11:18:59.525Z",
+      "agent": "Incident Coordinator",
+      "action": "review_mode",
+      "detail": "offline"
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-27T11:18:59.526Z",
+      "agent": "Incident Coordinator",
+      "action": "finished",
+      "detail": "normal"
+    }
+  ],
+  "rootCause": null,
+  "explanation": "No persistent abnormal signal in evaluated metrics",
+  "readOnly": true,
+  "aiReview": {
+    "mode": "offline",
+    "status": "not_requested"
+  },
+  "approvalPackage": null,
+  "graph": {
+    "runtime": "@langchain/langgraph",
+    "version": "1.8.2",
+    "threadId": "412bc3b2-ddcc-4e86-a8ad-1047fb70aa0c",
+    "visitedNodes": [
+      "collect",
+      "detect",
+      "review",
+      "package"
+    ],
+    "checkpointCount": 6,
+    "checkpointStorage": "MemorySaver (in-process; audit report persisted separately)",
+    "status": "completed",
+    "nextNodes": [],
+    "interrupts": []
+  },
+  "integrityDigest": "6387ec0fb9f66991d78a926a37f415117e44241ded5ccaf7ad31f37235c15b9e"
+}

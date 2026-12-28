@@ -1,0 +1,39 @@
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	collect(collect)
+	recover(recover)
+	detect(detect)
+	plan(plan)
+	revision(revision)
+	rank(rank)
+	counter_evidence(counter_evidence)
+	verify(verify)
+	review(review)
+	package(package)
+	approval_gate(approval_gate)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> collect;
+	approval_gate --> __end__;
+	counter_evidence --> verify;
+	plan --> collect;
+	rank --> counter_evidence;
+	review --> package;
+	verify --> review;
+	collect -.-> recover;
+	collect -.-> detect;
+	collect -.-> revision;
+	recover -.-> collect;
+	recover -.-> detect;
+	recover -.-> revision;
+	detect -.-> plan;
+	detect -.-> review;
+	revision -.-> review;
+	revision -.-> rank;
+	package -.-> approval_gate;
+	package -.-> __end__;
+	collect -.-> collect;
+	classDef default fill:#f2f0ff,line-height:1.2;
+	classDef first fill-opacity:0;
+	classDef last fill:#bfb6fc;
+
