@@ -1,0 +1,250 @@
+{
+  "id": "ecfb6aaa-bb54-47ac-9221-e450ba0dfb67",
+  "createdAt": "2026-12-28T08:12:39.882Z",
+  "applicationId": "ea20228f-fab8-4b2f-a0ef-899993e17806",
+  "applicationName": "Independent inventory demo",
+  "status": "diagnosed",
+  "rootCause": "Reported dependency failure: inventory_store",
+  "explanation": "Two consecutive health observations report this dependency unhealthy, with recent structured error metadata for the same component. The underlying internal mechanism is not proven.",
+  "confidence": {
+    "score": 80,
+    "level": "moderate",
+    "method": "Heuristic evidence support; not probability"
+  },
+  "detection": {
+    "signals": [
+      "http_server_error",
+      "reported_unhealthy"
+    ],
+    "observation": {
+      "observedAt": "2026-12-28T08:12:39.880Z",
+      "reachable": true,
+      "httpStatus": 503,
+      "latencyMs": 8,
+      "transportError": null,
+      "healthStatus": "unhealthy",
+      "checks": [
+        {
+          "name": "inventory_store",
+          "status": "unhealthy"
+        }
+      ],
+      "signals": [
+        "http_server_error",
+        "reported_unhealthy"
+      ],
+      "truncated": false
+    }
+  },
+  "evidence": [
+    {
+      "id": "E-health_probe-b92438c026",
+      "tool": "health_probe",
+      "data": {
+        "observedAt": "2026-12-28T08:12:39.880Z",
+        "reachable": true,
+        "httpStatus": 503,
+        "latencyMs": 8,
+        "transportError": null,
+        "healthStatus": "unhealthy",
+        "checks": [
+          {
+            "name": "inventory_store",
+            "status": "unhealthy"
+          }
+        ],
+        "signals": [
+          "http_server_error",
+          "reported_unhealthy"
+        ],
+        "truncated": false
+      },
+      "digest": "b92438c0269195aaf24a0eb7edc54a96e17234c25cc4369ff2d992c7e5a9d6c7",
+      "observedAt": "2026-12-28T08:12:39.889Z"
+    },
+    {
+      "id": "E-prior_probe-4c11cb1638",
+      "tool": "prior_probe",
+      "data": {
+        "observedAt": "2026-12-28T08:12:39.853Z",
+        "reachable": true,
+        "httpStatus": 503,
+        "latencyMs": 1,
+        "transportError": null,
+        "healthStatus": "unhealthy",
+        "checks": [
+          {
+            "name": "inventory_store",
+            "status": "unhealthy"
+          }
+        ],
+        "signals": [
+          "http_server_error",
+          "reported_unhealthy"
+        ],
+        "truncated": false
+      },
+      "digest": "4c11cb16381a8616496c184cdc8f3bb705aa8cf4579a147542330ce2f832b739",
+      "observedAt": "2026-12-28T08:12:39.889Z"
+    },
+    {
+      "id": "E-metrics-992ee262c9",
+      "tool": "metrics",
+      "data": {
+        "available": true,
+        "kind": "prometheus_exposition",
+        "samples": [
+          {
+            "metric": "inventory_reads_total",
+            "value": 3
+          },
+          {
+            "metric": "inventory_errors_total",
+            "value": 2
+          },
+          {
+            "metric": "up",
+            "value": 0
+          }
+        ],
+        "truncated": false,
+        "notes": "Labels omitted; values are context, not causal proof."
+      },
+      "digest": "992ee262c94c5e6c3d379fce9e0dd1cb99e52ba13ab5fd1d8a15d8e0a97d7799",
+      "observedAt": "2026-12-28T08:12:39.894Z"
+    },
+    {
+      "id": "E-logs-68149a45e9",
+      "tool": "logs",
+      "data": {
+        "available": true,
+        "kind": "logs",
+        "events": [
+          {
+            "timestamp": "2026-12-28T08:12:39.852Z",
+            "service": "inventory_store",
+            "code": "STORE_FILE_UNAVAILABLE",
+            "level": "error",
+            "status": "error"
+          },
+          {
+            "timestamp": "2026-12-28T08:12:39.853Z",
+            "service": "inventory_store",
+            "code": "INVENTORY_STORE_UNAVAILABLE",
+            "level": "error",
+            "status": "error"
+          },
+          {
+            "timestamp": "2026-12-28T08:12:39.877Z",
+            "service": "inventory_store",
+            "code": "INVENTORY_STORE_UNAVAILABLE",
+            "level": "error",
+            "status": "error"
+          }
+        ],
+        "notes": "Only bounded structured metadata is retained; raw messages and trace payloads are omitted."
+      },
+      "digest": "68149a45e9cabc2e84473449c405466cba1a75374decd4f305c8274863ba39d5",
+      "observedAt": "2026-12-28T08:12:39.896Z"
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-28T08:12:39.889Z",
+      "agent": "Detection Agent",
+      "action": "observe"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-28T08:12:39.896Z",
+      "agent": "Evidence Agent",
+      "action": "collect_context"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-28T08:12:39.897Z",
+      "agent": "Root Cause Agent",
+      "action": "diagnose"
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-28T08:12:39.899Z",
+      "agent": "Verification Agent",
+      "action": "diagnosed",
+      "detail": "Two consecutive health observations report this dependency unhealthy, with recent structured error metadata for the same component. The underlying internal mechanism is not proven."
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-28T08:12:39.899Z",
+      "agent": "Verification Agent",
+      "action": "verify"
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-28T08:12:39.900Z",
+      "agent": "Remediation Agent",
+      "action": "package"
+    }
+  ],
+  "approvalPackage": {
+    "incidentId": "ecfb6aaa-bb54-47ac-9221-e450ba0dfb67",
+    "status": "AWAITING_HUMAN_APPROVAL",
+    "recommendation": "Have an authorized engineer investigate the reported inventory_store dependency, confirm its error code and restore its approved configuration or availability.",
+    "impact": "Potential impact on inventory_store and its consumers; verify blast radius with the service owner.",
+    "risks": [
+      "Incorrect diagnosis can disrupt healthy dependencies",
+      "Retries may duplicate non-idempotent operations",
+      "Changes may require coordinated rollout"
+    ],
+    "validation": [
+      "Reproduce in staging",
+      "Confirm the reported dependency or limit with authoritative telemetry",
+      "Validate error rate, latency and representative requests"
+    ],
+    "rollback": [
+      "Record the previous approved configuration",
+      "Prepare a reversible change",
+      "Stop and revert if health or data integrity worsens"
+    ],
+    "evidenceIds": [
+      "E-health_probe-b92438c026",
+      "E-prior_probe-4c11cb1638",
+      "E-logs-68149a45e9"
+    ],
+    "confidence": {
+      "score": 80,
+      "level": "moderate",
+      "method": "Heuristic evidence support; not probability"
+    },
+    "execution": "PROHIBITED: no remediation execution or graph resume endpoint."
+  },
+  "readOnly": true,
+  "graph": {
+    "runtime": "@langchain/langgraph",
+    "threadId": "ecfb6aaa-bb54-47ac-9221-e450ba0dfb67",
+    "visitedNodes": [
+      "observe",
+      "collect_context",
+      "diagnose",
+      "verify",
+      "package"
+    ],
+    "checkpointCount": 7,
+    "status": "interrupted_at_human_approval",
+    "nextNodes": [
+      "approval_gate"
+    ],
+    "interrupts": [
+      {
+        "id": "bc26648430f7a428aaacb9e4e94b8abf",
+        "value": {
+          "incidentId": "ecfb6aaa-bb54-47ac-9221-e450ba0dfb67",
+          "status": "AWAITING_HUMAN_APPROVAL",
+          "execution": "PROHIBITED"
+        }
+      }
+    ]
+  },
+  "integrityDigest": "5f9a5d20042494e7ae5d1dd1b013b74d4c3a35d634d89d337b2aab6306988ed5"
+}

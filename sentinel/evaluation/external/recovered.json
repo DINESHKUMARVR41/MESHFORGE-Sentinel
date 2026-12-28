@@ -1,0 +1,132 @@
+{
+  "id": "4a4c04b1-637e-441a-8dcb-67fcbc4c58b4",
+  "createdAt": "2026-12-28T08:12:39.937Z",
+  "applicationId": "ea20228f-fab8-4b2f-a0ef-899993e17806",
+  "applicationName": "Independent inventory demo",
+  "status": "normal",
+  "rootCause": null,
+  "explanation": "Read-only probe did not observe an anomaly.",
+  "confidence": {
+    "score": 0,
+    "level": "none",
+    "method": "Heuristic evidence support; not probability"
+  },
+  "detection": {
+    "signals": [],
+    "observation": {
+      "observedAt": "2026-12-28T08:12:39.937Z",
+      "reachable": true,
+      "httpStatus": 200,
+      "latencyMs": 2,
+      "transportError": null,
+      "healthStatus": "healthy",
+      "checks": [
+        {
+          "name": "inventory_store",
+          "status": "healthy"
+        }
+      ],
+      "signals": [],
+      "truncated": false
+    }
+  },
+  "evidence": [
+    {
+      "id": "E-health_probe-42fb3be4ad",
+      "tool": "health_probe",
+      "data": {
+        "observedAt": "2026-12-28T08:12:39.937Z",
+        "reachable": true,
+        "httpStatus": 200,
+        "latencyMs": 2,
+        "transportError": null,
+        "healthStatus": "healthy",
+        "checks": [
+          {
+            "name": "inventory_store",
+            "status": "healthy"
+          }
+        ],
+        "signals": [],
+        "truncated": false
+      },
+      "digest": "42fb3be4ad386e137eda9720d2c086827464ceef605de8d18bb5315548dd1657",
+      "observedAt": "2026-12-28T08:12:39.939Z"
+    },
+    {
+      "id": "E-prior_probe-b92438c026",
+      "tool": "prior_probe",
+      "data": {
+        "observedAt": "2026-12-28T08:12:39.880Z",
+        "reachable": true,
+        "httpStatus": 503,
+        "latencyMs": 8,
+        "transportError": null,
+        "healthStatus": "unhealthy",
+        "checks": [
+          {
+            "name": "inventory_store",
+            "status": "unhealthy"
+          }
+        ],
+        "signals": [
+          "http_server_error",
+          "reported_unhealthy"
+        ],
+        "truncated": false
+      },
+      "digest": "b92438c0269195aaf24a0eb7edc54a96e17234c25cc4369ff2d992c7e5a9d6c7",
+      "observedAt": "2026-12-28T08:12:39.939Z"
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-28T08:12:39.939Z",
+      "agent": "Detection Agent",
+      "action": "observe"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-28T08:12:39.940Z",
+      "agent": "Root Cause Agent",
+      "action": "diagnose"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-28T08:12:39.941Z",
+      "agent": "Verification Agent",
+      "action": "normal",
+      "detail": "Read-only probe did not observe an anomaly."
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-28T08:12:39.941Z",
+      "agent": "Verification Agent",
+      "action": "verify"
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-28T08:12:39.941Z",
+      "agent": "Remediation Agent",
+      "action": "package"
+    }
+  ],
+  "approvalPackage": null,
+  "readOnly": true,
+  "graph": {
+    "runtime": "@langchain/langgraph",
+    "threadId": "4a4c04b1-637e-441a-8dcb-67fcbc4c58b4",
+    "visitedNodes": [
+      "observe",
+      "diagnose",
+      "verify",
+      "package"
+    ],
+    "checkpointCount": 6,
+    "status": "completed",
+    "nextNodes": [],
+    "interrupts": []
+  },
+  "integrityDigest": "51f1ffec46c19e9fc9d509b35526a9756385804e18e32f1d96840a8ad6ae9ff1"
+}

@@ -1,0 +1,14 @@
+External application browser flow — Chromium headless via Playwright, local test.
+The test used the separately running file-backed Inventory API, the Sentinel UI, and accelerated monitoring poll interval to reduce test duration.
+
+Verified:
+- Applications workspace and connection wizard
+- Local demo endpoint prefill; authorization checkbox; connection test
+- Profile created and healthy probe visible
+- Independent inventory fault triggered automatic corroborated dependency diagnosis
+- Evidence and approval package rendered; approval JSON download
+- Monitoring pause/resume and healthy recovery
+- Responsive width at 390px
+- No browser console errors in completed browser flow
+
+No third-party production application was connected. The shipment-specific console and original procurement application remain included.

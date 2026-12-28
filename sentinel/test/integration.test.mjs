@@ -39,6 +39,20 @@ test('live local platform and read-only investigator',async t=>{
   await t.test('diagnosis abstains on unavailable evidence',async()=>{p.setMode('schema');for(let i=0;i<5;i++)p.tick();const r=await investigate({get:async tool=>{if(tool==='logs'||tool==='traces')throw Error('Unavailable');return get(tool)},enableAI:false});assert.equal(r.status,'insufficient_evidence');assert.equal(r.approvalPackage,null);assert.ok(r.graph.visitedNodes.includes('recover'));assert.equal(r.graph.status,'completed');});
   await t.test('read-only gateway and telemetry reject writes',async()=>{await assert.rejects(get('config','POST'),/Blocked/);await assert.rejects(get('scenario'),/Blocked/);assert.equal((await fetch(base+'/telemetry/config',{method:'POST'})).status,405);assert.equal((await fetch(url+'/api/remediate',{method:'POST'})).status,404);assert.equal((await fetch(url+'/api/resume',{method:'POST'})).status,404);});
   await t.test('revision changes require abstention',async()=>{p.setMode('schema');for(let i=0;i<5;i++)p.tick();let n=0;const r=await investigate({get:async tool=>{if(tool==='config'&&++n===2)p.setMode('healthy');return get(tool)},enableAI:false});assert.equal(r.status,'insufficient_evidence');});
+  await t.test('redesigned dashboard and separate operator assets',async()=>{
+   const consoleResponse=await fetch(url);
+   const consoleHTML=await consoleResponse.text();
+   assert.match(consoleHTML,/Evidence explorer/);assert.match(consoleHTML,/evidence-dialog/);
+   for(const asset of ['/app.js','/style.css'])assert.equal((await fetch(url+asset)).status,200);
+   assert.equal((await fetch(url+'/lab.js')).status,404);
+   const operator='http://127.0.0.1:'+lab.operator.address().port;
+   const labHTML=await (await fetch(operator)).text();
+   assert.match(labHTML,/Fault injection lab/);assert.match(labHTML,/mode=schema/);
+   assert.equal((await fetch(operator+'/lab.js')).status,200);
+   assert.equal((await fetch(operator+'/style.css')).status,200);
+   assert.equal((await fetch(operator+'/app.js')).status,404);
+   assert.equal((await fetch(operator+'/state')).status,200);
+  });
   await t.test('HTTP dashboard and history',async()=>{assert.equal((await fetch(url)).status,200);assert.equal((await fetch(url+'/app.js')).status,200);assert.equal((await (await fetch(url+'/api/history')).json()).length,8);assert.ok((await fetch(base+'/metrics')).ok);});
  }finally{await api.close();await lab.close();await rm(dir,{recursive:true,force:true});}
 });

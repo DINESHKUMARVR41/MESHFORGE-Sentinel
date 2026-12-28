@@ -1,0 +1,32 @@
+{
+  "incidentId": "ecfb6aaa-bb54-47ac-9221-e450ba0dfb67",
+  "status": "AWAITING_HUMAN_APPROVAL",
+  "recommendation": "Have an authorized engineer investigate the reported inventory_store dependency, confirm its error code and restore its approved configuration or availability.",
+  "impact": "Potential impact on inventory_store and its consumers; verify blast radius with the service owner.",
+  "risks": [
+    "Incorrect diagnosis can disrupt healthy dependencies",
+    "Retries may duplicate non-idempotent operations",
+    "Changes may require coordinated rollout"
+  ],
+  "validation": [
+    "Reproduce in staging",
+    "Confirm the reported dependency or limit with authoritative telemetry",
+    "Validate error rate, latency and representative requests"
+  ],
+  "rollback": [
+    "Record the previous approved configuration",
+    "Prepare a reversible change",
+    "Stop and revert if health or data integrity worsens"
+  ],
+  "evidenceIds": [
+    "E-health_probe-b92438c026",
+    "E-prior_probe-4c11cb1638",
+    "E-logs-68149a45e9"
+  ],
+  "confidence": {
+    "score": 80,
+    "level": "moderate",
+    "method": "Heuristic evidence support; not probability"
+  },
+  "execution": "PROHIBITED: no remediation execution or graph resume endpoint."
+}

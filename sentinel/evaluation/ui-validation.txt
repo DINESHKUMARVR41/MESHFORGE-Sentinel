@@ -1,0 +1,18 @@
+UI validation — Chromium headless via Playwright, 28 December 2026.
+Runtime: local synthetic platform, deterministic evidence mode; no API keys or external provider requests.
+
+Passed:
+- Live overview and telemetry chart range, hover tooltip and series toggle
+- Independent fault lab health and schema scenario selection
+- Automatic schema diagnosis; native LangGraph approval interrupt shown
+- Manual recovery drill and filtered recovery event audit
+- Evidence search, drawer and digest display
+- Approval package display and JSON download
+- History selection and return to latest report
+- Unknown-failure abstention and no approval package
+- Healthy reset, responsive width check and mobile navigation
+- No browser console errors in the completed flow
+
+Desktop screenshots inspected; browser smoke test also exercised a 390px-wide viewport.
+Automated backend/HTTP checks: 16 passed, 0 failed (see test-results.txt).
+Limitations: Chromium tested; other browser engines not tested. Existing production-connector limitations unchanged.

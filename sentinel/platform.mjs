@@ -68,9 +68,11 @@ export async function startPlatform({telemetryPort=Number(process.env.TELEMETRY_
  },telemetryPort);
  const op=await listen(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
-  if(req.method==='GET'&&path==='/')return html(res,`<!doctype html><html><meta charset="utf-8"><title>MESHFORGE Lab</title><h1>Independent fault injection lab</h1><p>Operator only. The investigator cannot call this service. Data is synthetic, but the pipeline actually processes each event.</p>${Object.keys(faults).map(mode=>`<form method="post" action="/scenario?mode=${mode}"><button>${mode}</button></form>`).join('')}<p>Current: ${p.mode}</p><a href="http://127.0.0.1:${process.env.SENTINEL_PORT||8780}">Open investigation console</a></html>`);
+  if(req.method==='GET'&&path==='/')return html(res,readFileSync(new URL('./public/lab.html',import.meta.url),'utf8'));
+  if(req.method==='GET'&&['/style.css','/lab.js'].includes(path)){res.writeHead(200,{'Content-Type':path.endsWith('.js')?'text/javascript':'text/css','X-Content-Type-Options':'nosniff'});return res.end(readFileSync(new URL('./public'+path,import.meta.url)));}
+
   if(req.method==='POST'&&path==='/scenario'&&safePost(req,op.address().port)){const mode=new URL(req.url,'http://localhost').searchParams.get('mode');p.setMode(mode);res.writeHead(303,{Location:'/'});return res.end();}
-  if(req.method==='GET'&&path==='/state')return json(res,200,{mode:p.mode,latest:p.samples.at(-1)});
+  if(req.method==='GET'&&path==='/state')return json(res,200,{mode:p.mode,latest:p.samples.at(-1),consoleUrl:`http://127.0.0.1:${process.env.SENTINEL_PORT||8780}`});
   return json(res,404,{error:'Unknown operator route'});
  },operatorPort);
  const timer=interval?setInterval(()=>p.tick(),interval):null;

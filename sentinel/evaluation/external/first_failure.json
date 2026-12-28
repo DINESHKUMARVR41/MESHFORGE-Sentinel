@@ -1,0 +1,198 @@
+{
+  "id": "84906e9b-3baf-4796-9c9c-e2096c6d8965",
+  "createdAt": "2026-12-28T08:12:39.853Z",
+  "applicationId": "ea20228f-fab8-4b2f-a0ef-899993e17806",
+  "applicationName": "Independent inventory demo",
+  "status": "insufficient_evidence",
+  "rootCause": null,
+  "explanation": "Only a single or inconsistent abnormal observation; wait for repeat evidence.",
+  "confidence": {
+    "score": 0,
+    "level": "none",
+    "method": "Heuristic evidence support; not probability"
+  },
+  "detection": {
+    "signals": [
+      "http_server_error",
+      "reported_unhealthy"
+    ],
+    "observation": {
+      "observedAt": "2026-12-28T08:12:39.853Z",
+      "reachable": true,
+      "httpStatus": 503,
+      "latencyMs": 1,
+      "transportError": null,
+      "healthStatus": "unhealthy",
+      "checks": [
+        {
+          "name": "inventory_store",
+          "status": "unhealthy"
+        }
+      ],
+      "signals": [
+        "http_server_error",
+        "reported_unhealthy"
+      ],
+      "truncated": false
+    }
+  },
+  "evidence": [
+    {
+      "id": "E-health_probe-4c11cb1638",
+      "tool": "health_probe",
+      "data": {
+        "observedAt": "2026-12-28T08:12:39.853Z",
+        "reachable": true,
+        "httpStatus": 503,
+        "latencyMs": 1,
+        "transportError": null,
+        "healthStatus": "unhealthy",
+        "checks": [
+          {
+            "name": "inventory_store",
+            "status": "unhealthy"
+          }
+        ],
+        "signals": [
+          "http_server_error",
+          "reported_unhealthy"
+        ],
+        "truncated": false
+      },
+      "digest": "4c11cb16381a8616496c184cdc8f3bb705aa8cf4579a147542330ce2f832b739",
+      "observedAt": "2026-12-28T08:12:39.856Z"
+    },
+    {
+      "id": "E-prior_probe-6ab2f76c01",
+      "tool": "prior_probe",
+      "data": {
+        "observedAt": "2026-12-28T08:12:39.809Z",
+        "reachable": true,
+        "httpStatus": 200,
+        "latencyMs": 11,
+        "transportError": null,
+        "healthStatus": "healthy",
+        "checks": [
+          {
+            "name": "inventory_store",
+            "status": "healthy"
+          }
+        ],
+        "signals": [],
+        "truncated": false
+      },
+      "digest": "6ab2f76c01a648b41f7e9120bcffebc896dc75ec6b0360098dcf19dee8d07f9d",
+      "observedAt": "2026-12-28T08:12:39.856Z"
+    },
+    {
+      "id": "E-metrics-753f778e07",
+      "tool": "metrics",
+      "data": {
+        "available": true,
+        "kind": "prometheus_exposition",
+        "samples": [
+          {
+            "metric": "inventory_reads_total",
+            "value": 2
+          },
+          {
+            "metric": "inventory_errors_total",
+            "value": 1
+          },
+          {
+            "metric": "up",
+            "value": 0
+          }
+        ],
+        "truncated": false,
+        "notes": "Labels omitted; values are context, not causal proof."
+      },
+      "digest": "753f778e077e5477c5275a153ab7cd6cc183d214b49f75caffac6e35a3e97231",
+      "observedAt": "2026-12-28T08:12:39.860Z"
+    },
+    {
+      "id": "E-logs-860612cd3a",
+      "tool": "logs",
+      "data": {
+        "available": true,
+        "kind": "logs",
+        "events": [
+          {
+            "timestamp": "2026-12-28T08:12:39.852Z",
+            "service": "inventory_store",
+            "code": "STORE_FILE_UNAVAILABLE",
+            "level": "error",
+            "status": "error"
+          },
+          {
+            "timestamp": "2026-12-28T08:12:39.853Z",
+            "service": "inventory_store",
+            "code": "INVENTORY_STORE_UNAVAILABLE",
+            "level": "error",
+            "status": "error"
+          }
+        ],
+        "notes": "Only bounded structured metadata is retained; raw messages and trace payloads are omitted."
+      },
+      "digest": "860612cd3a108ab62e63b3907beb7c9e143409661ef9c0cb9211b77ff19b00fc",
+      "observedAt": "2026-12-28T08:12:39.861Z"
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-28T08:12:39.856Z",
+      "agent": "Detection Agent",
+      "action": "observe"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-28T08:12:39.861Z",
+      "agent": "Evidence Agent",
+      "action": "collect_context"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-28T08:12:39.864Z",
+      "agent": "Root Cause Agent",
+      "action": "diagnose"
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-28T08:12:39.865Z",
+      "agent": "Verification Agent",
+      "action": "insufficient_evidence",
+      "detail": "Only a single or inconsistent abnormal observation; wait for repeat evidence."
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-28T08:12:39.865Z",
+      "agent": "Verification Agent",
+      "action": "verify"
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-28T08:12:39.866Z",
+      "agent": "Remediation Agent",
+      "action": "package"
+    }
+  ],
+  "approvalPackage": null,
+  "readOnly": true,
+  "graph": {
+    "runtime": "@langchain/langgraph",
+    "threadId": "84906e9b-3baf-4796-9c9c-e2096c6d8965",
+    "visitedNodes": [
+      "observe",
+      "collect_context",
+      "diagnose",
+      "verify",
+      "package"
+    ],
+    "checkpointCount": 7,
+    "status": "completed",
+    "nextNodes": [],
+    "interrupts": []
+  },
+  "integrityDigest": "596e136553a6e905a54621affb3d5f4c8373acba74204344f541073c12780cf0"
+}

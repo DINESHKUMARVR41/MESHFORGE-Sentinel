@@ -328,6 +328,7 @@ npm start
 ```
 
 Open [Sentinel](http://127.0.0.1:8780) and the separate [fault lab](http://127.0.0.1:8782).
+The redesigned Sentinel console includes five workspaces, animated telemetry and execution views, searchable evidence and history, and a matching separate fault lab.
 The original dashboard has a link to Sentinel (optional `VITE_SENTINEL_URL`);
 its existing Supabase/Groq prerequisites are unchanged.
 

@@ -1,0 +1,129 @@
+{
+  "id": "b3eb9027-a46b-4f0d-bede-f81fbc43207f",
+  "createdAt": "2026-12-28T08:12:39.923Z",
+  "applicationId": "5f805a7c-2821-4373-af3d-90d2280c6abb",
+  "applicationName": "Black-box inventory URL",
+  "status": "insufficient_evidence",
+  "rootCause": null,
+  "explanation": "Persistent http server error observed, but available data does not prove an underlying cause. Configure existing structured logs/traces or consult the service owner. HTTP status alone is not root cause evidence.",
+  "confidence": {
+    "score": 0,
+    "level": "none",
+    "method": "Heuristic evidence support; not probability"
+  },
+  "detection": {
+    "signals": [
+      "http_server_error"
+    ],
+    "observation": {
+      "observedAt": "2026-12-28T08:12:39.923Z",
+      "reachable": true,
+      "httpStatus": 503,
+      "latencyMs": 1,
+      "transportError": null,
+      "healthStatus": "unknown",
+      "checks": [],
+      "signals": [
+        "http_server_error"
+      ],
+      "truncated": false
+    }
+  },
+  "evidence": [
+    {
+      "id": "E-health_probe-aca2124156",
+      "tool": "health_probe",
+      "data": {
+        "observedAt": "2026-12-28T08:12:39.923Z",
+        "reachable": true,
+        "httpStatus": 503,
+        "latencyMs": 1,
+        "transportError": null,
+        "healthStatus": "unknown",
+        "checks": [],
+        "signals": [
+          "http_server_error"
+        ],
+        "truncated": false
+      },
+      "digest": "aca2124156acbbd6fe74649c55e373c0e614b69eb017bc5eefb71592196707ee",
+      "observedAt": "2026-12-28T08:12:39.925Z"
+    },
+    {
+      "id": "E-prior_probe-8a74586f57",
+      "tool": "prior_probe",
+      "data": {
+        "observedAt": "2026-12-28T08:12:39.909Z",
+        "reachable": true,
+        "httpStatus": 503,
+        "latencyMs": 1,
+        "transportError": null,
+        "healthStatus": "unknown",
+        "checks": [],
+        "signals": [
+          "http_server_error"
+        ],
+        "truncated": false
+      },
+      "digest": "8a74586f57c2a9e3e881d80667911c86a9a2849b7e67f39034cac7e51b146a16",
+      "observedAt": "2026-12-28T08:12:39.925Z"
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-28T08:12:39.925Z",
+      "agent": "Detection Agent",
+      "action": "observe"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-28T08:12:39.926Z",
+      "agent": "Evidence Agent",
+      "action": "collect_context"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-28T08:12:39.927Z",
+      "agent": "Root Cause Agent",
+      "action": "diagnose"
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-28T08:12:39.927Z",
+      "agent": "Verification Agent",
+      "action": "insufficient_evidence",
+      "detail": "Persistent http server error observed, but available data does not prove an underlying cause. Configure existing structured logs/traces or consult the service owner. HTTP status alone is not root cause evidence."
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-28T08:12:39.927Z",
+      "agent": "Verification Agent",
+      "action": "verify"
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-28T08:12:39.928Z",
+      "agent": "Remediation Agent",
+      "action": "package"
+    }
+  ],
+  "approvalPackage": null,
+  "readOnly": true,
+  "graph": {
+    "runtime": "@langchain/langgraph",
+    "threadId": "b3eb9027-a46b-4f0d-bede-f81fbc43207f",
+    "visitedNodes": [
+      "observe",
+      "collect_context",
+      "diagnose",
+      "verify",
+      "package"
+    ],
+    "checkpointCount": 7,
+    "status": "completed",
+    "nextNodes": [],
+    "interrupts": []
+  },
+  "integrityDigest": "206aabc994ab5bf6ea035708d31a749db76cb44faa2c794cb9e1d04c2ccb3d19"
+}

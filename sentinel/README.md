@@ -15,6 +15,9 @@ The investigation is executed by a compiled @langchain/langgraph 1.8.2 StateGrap
 
 Checkpoints are in-process only: they are not restart-durable, and the graph instance is scoped to a single investigation. Reports and evidence are saved to disk separately. There is deliberately no resume or remediation execution endpoint, and even an internal resume would only terminate the graph. The optional Groq planner/review remains independent of the graph and was not live-tested. Offline signatures remain deterministic and bounded.
 
+## Redesigned operations console
+The Sentinel frontend now provides separate Overview, Investigation, Evidence Explorer, Approval Package and Incident History workspaces, with accessible navigation, responsive layout, live canvas charts (selectable 12/24/40-tick window and hover values), evidence search and detail drawers, audit filters, reports and export links. UI motion follows real telemetry and audit events, with reduced-motion support; no animated fake results. The independent fault lab has a matching design, live state and controls. Both remain separate loopback services. The original procurement client is unchanged.
+
 ## Demo walkthrough
 1. Start on Healthy, allow 3 ticks or more. Press Investigate now; no incident and no approval package should appear.
 2. Open Fault lab, choose Schema. The operator changes the synthetic producer field. Watch the throughput fall.

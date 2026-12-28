@@ -1,0 +1,54 @@
+{
+  "mode": "controlled independent application, actual file-backed inventory failure, offline, no external API",
+  "generatedAt": "2026-12-28T08:12:39.945Z",
+  "rows": [
+    {
+      "scenario": "healthy",
+      "status": "normal",
+      "rootCause": null,
+      "confidence": 0,
+      "graphStatus": "completed",
+      "checkpoints": 6
+    },
+    {
+      "scenario": "first_failure",
+      "status": "insufficient_evidence",
+      "rootCause": null,
+      "confidence": 0,
+      "graphStatus": "completed",
+      "checkpoints": 7
+    },
+    {
+      "scenario": "correlated_failure",
+      "status": "diagnosed",
+      "rootCause": "Reported dependency failure: inventory_store",
+      "confidence": 80,
+      "graphStatus": "interrupted_at_human_approval",
+      "checkpoints": 7
+    },
+    {
+      "scenario": "black_box_first",
+      "status": "insufficient_evidence",
+      "rootCause": null,
+      "confidence": 0,
+      "graphStatus": "completed",
+      "checkpoints": 7
+    },
+    {
+      "scenario": "black_box_repeat",
+      "status": "insufficient_evidence",
+      "rootCause": null,
+      "confidence": 0,
+      "graphStatus": "completed",
+      "checkpoints": 7
+    },
+    {
+      "scenario": "recovered",
+      "status": "normal",
+      "rootCause": null,
+      "confidence": 0,
+      "graphStatus": "completed",
+      "checkpoints": 6
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "c816e4fe-3d03-4c5f-ade7-d513bc3d3694",
+  "createdAt": "2026-12-28T08:12:39.909Z",
+  "applicationId": "5f805a7c-2821-4373-af3d-90d2280c6abb",
+  "applicationName": "Black-box inventory URL",
+  "status": "insufficient_evidence",
+  "rootCause": null,
+  "explanation": "Only a single or inconsistent abnormal observation; wait for repeat evidence.",
+  "confidence": {
+    "score": 0,
+    "level": "none",
+    "method": "Heuristic evidence support; not probability"
+  },
+  "detection": {
+    "signals": [
+      "http_server_error"
+    ],
+    "observation": {
+      "observedAt": "2026-12-28T08:12:39.909Z",
+      "reachable": true,
+      "httpStatus": 503,
+      "latencyMs": 1,
+      "transportError": null,
+      "healthStatus": "unknown",
+      "checks": [],
+      "signals": [
+        "http_server_error"
+      ],
+      "truncated": false
+    }
+  },
+  "evidence": [
+    {
+      "id": "E-health_probe-8a74586f57",
+      "tool": "health_probe",
+      "data": {
+        "observedAt": "2026-12-28T08:12:39.909Z",
+        "reachable": true,
+        "httpStatus": 503,
+        "latencyMs": 1,
+        "transportError": null,
+        "healthStatus": "unknown",
+        "checks": [],
+        "signals": [
+          "http_server_error"
+        ],
+        "truncated": false
+      },
+      "digest": "8a74586f57c2a9e3e881d80667911c86a9a2849b7e67f39034cac7e51b146a16",
+      "observedAt": "2026-12-28T08:12:39.912Z"
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-28T08:12:39.912Z",
+      "agent": "Detection Agent",
+      "action": "observe"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-28T08:12:39.913Z",
+      "agent": "Evidence Agent",
+      "action": "collect_context"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-28T08:12:39.915Z",
+      "agent": "Root Cause Agent",
+      "action": "diagnose"
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-28T08:12:39.916Z",
+      "agent": "Verification Agent",
+      "action": "insufficient_evidence",
+      "detail": "Only a single or inconsistent abnormal observation; wait for repeat evidence."
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-28T08:12:39.916Z",
+      "agent": "Verification Agent",
+      "action": "verify"
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-28T08:12:39.917Z",
+      "agent": "Remediation Agent",
+      "action": "package"
+    }
+  ],
+  "approvalPackage": null,
+  "readOnly": true,
+  "graph": {
+    "runtime": "@langchain/langgraph",
+    "threadId": "c816e4fe-3d03-4c5f-ade7-d513bc3d3694",
+    "visitedNodes": [
+      "observe",
+      "collect_context",
+      "diagnose",
+      "verify",
+      "package"
+    ],
+    "checkpointCount": 7,
+    "status": "completed",
+    "nextNodes": [],
+    "interrupts": []
+  },
+  "integrityDigest": "9cffe1e51241a8f045f28e9bd320a21b42a68161ac6fea468add53602cf3a75c"
+}

@@ -3,27 +3,28 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 > meshforge-sentinel@1.1.0 test
 > node --test test/*.test.mjs
 
-✔ autonomous monitor opens incident from live signal (1492.928543ms)
-✔ GitHub connector only reads administrator-configured commit list (1.848771ms)
+✔ autonomous monitor opens incident from live signal (1461.249122ms)
+✔ GitHub connector only reads administrator-configured commit list (2.000114ms)
 ▶ live local platform and read-only investigator
-  ✔ healthy (86.017637ms)
-  ✔ schema (79.268122ms)
-  ✔ storage (56.619974ms)
-  ✔ credential (46.215288ms)
-  ✔ backlog (72.671086ms)
-  ✔ silent (42.79215ms)
-  ✔ unknown (45.961671ms)
-  ✔ transient (12.639946ms)
-  ✔ diagnosis abstains on unavailable evidence (41.620379ms)
-  ✔ read-only gateway and telemetry reject writes (3.819803ms)
-  ✔ revision changes require abstention (44.736953ms)
-  ✔ HTTP dashboard and history (3.659472ms)
-✔ live local platform and read-only investigator (582.11903ms)
-ℹ tests 15
+  ✔ healthy (74.842106ms)
+  ✔ schema (95.48581ms)
+  ✔ storage (133.105595ms)
+  ✔ credential (77.895137ms)
+  ✔ backlog (118.379936ms)
+  ✔ silent (48.758009ms)
+  ✔ unknown (45.328438ms)
+  ✔ transient (10.50126ms)
+  ✔ diagnosis abstains on unavailable evidence (47.823939ms)
+  ✔ read-only gateway and telemetry reject writes (3.893724ms)
+  ✔ revision changes require abstention (35.839892ms)
+  ✔ redesigned dashboard and separate operator assets (10.029748ms)
+  ✔ HTTP dashboard and history (3.681142ms)
+✔ live local platform and read-only investigator (765.558654ms)
+ℹ tests 16
 ℹ suites 0
-ℹ pass 15
+ℹ pass 16
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2018.861036
+ℹ duration_ms 2313.388818
