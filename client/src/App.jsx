@@ -1,6 +1,6 @@
 
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -64,6 +64,44 @@ function formatDate(value) {
     dateStyle: "medium",
     timeStyle: "short"
   });
+}
+
+async function fetchDashboardData(authHeaders, signal) {
+  const [agentResponse, taskResponse] = await Promise.all([
+    fetch(`${API}/api/agents`, { headers: authHeaders, signal }),
+    fetch(`${API}/api/tasks`, { headers: authHeaders, signal })
+  ]);
+  const [agentData, taskData] = await Promise.all([
+    agentResponse.json(),
+    taskResponse.json()
+  ]);
+
+  if (!agentResponse.ok) {
+    throw new Error(agentData.error || "Could not load agents.");
+  }
+
+  if (!taskResponse.ok) {
+    throw new Error(taskData.error || "Could not load tasks.");
+  }
+
+  return {
+    agents: Array.isArray(agentData) ? agentData : agentData.agents || [],
+    tasks: Array.isArray(taskData) ? taskData : taskData.tasks || []
+  };
+}
+
+async function fetchTaskData(taskId, authHeaders, signal) {
+  const response = await fetch(`${API}/api/tasks/${taskId}`, {
+    headers: authHeaders,
+    signal
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Could not load task details.");
+  }
+
+  return data;
 }
 
 function getActivityInfo(event) {
@@ -477,6 +515,7 @@ function AuthPage() {
 function Dashboard({ session, onLogout }) {
   const [agents, setAgents] = useState([]);
   const [tasks, setTasks] = useState([]);
+  const taskDetailController = useRef(null);
   const [historySearch, setHistorySearch] = useState("");
 const [historyFilter, setHistoryFilter] = useState("all");
 
@@ -533,29 +572,38 @@ const [historyFilter, setHistoryFilter] = useState("all");
   };
 
   async function loadTaskDetail(taskId) {
+    taskDetailController.current?.abort();
+
     if (!taskId) {
+      taskDetailController.current = null;
       setTaskDetail(null);
+      setDetailLoading(false);
       return;
     }
 
+    const controller = new AbortController();
+    taskDetailController.current = controller;
     setDetailLoading(true);
 
     try {
-      const response = await fetch(`${API}/api/tasks/${taskId}`, {
-        headers: authHeaders
-      });
+      const detail = await fetchTaskData(
+        taskId,
+        authHeaders,
+        controller.signal
+      );
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Could not load task details.");
+      if (!controller.signal.aborted) {
+        setTaskDetail(detail);
       }
-
-      setTaskDetail(data);
     } catch (err) {
-      setError(err.message);
+      if (!controller.signal.aborted) {
+        setError(err.message);
+      }
     } finally {
-      setDetailLoading(false);
+      if (taskDetailController.current === controller) {
+        taskDetailController.current = null;
+        setDetailLoading(false);
+      }
     }
   }
 
@@ -564,33 +612,8 @@ const [historyFilter, setHistoryFilter] = useState("all");
     setError("");
 
     try {
-      const [agentResponse, taskResponse] = await Promise.all([
-        fetch(`${API}/api/agents`, {
-          headers: authHeaders
-        }),
-        fetch(`${API}/api/tasks`, {
-          headers: authHeaders
-        })
-      ]);
-
-      const agentData = await agentResponse.json();
-      const taskData = await taskResponse.json();
-
-      if (!agentResponse.ok) {
-        throw new Error(agentData.error || "Could not load agents.");
-      }
-
-      if (!taskResponse.ok) {
-        throw new Error(taskData.error || "Could not load tasks.");
-      }
-
-      const nextAgents = Array.isArray(agentData)
-        ? agentData
-        : agentData.agents || [];
-
-      const nextTasks = Array.isArray(taskData)
-        ? taskData
-        : taskData.tasks || [];
+      const { agents: nextAgents, tasks: nextTasks } =
+        await fetchDashboardData(authHeaders);
 
       setAgents(nextAgents);
       setTasks(nextTasks);
@@ -618,8 +641,50 @@ const [historyFilter, setHistoryFilter] = useState("all");
   }
 
   useEffect(() => {
-    loadDashboard();
-  }, []);
+    const controller = new AbortController();
+    const initialAuthHeaders = {
+      Authorization: `Bearer ${session.access_token}`
+    };
+
+    async function initializeDashboard() {
+      try {
+        const { agents: nextAgents, tasks: nextTasks } =
+          await fetchDashboardData(initialAuthHeaders, controller.signal);
+
+        setAgents(nextAgents);
+        setTasks(nextTasks);
+
+        const nextSelectedId = nextTasks[0]?.id || "";
+        setSelectedTaskId(nextSelectedId);
+
+        if (nextSelectedId) {
+          setTaskDetail(
+            await fetchTaskData(
+              nextSelectedId,
+              initialAuthHeaders,
+              controller.signal
+            )
+          );
+        } else {
+          setTaskDetail(null);
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setError(err.message || "Unable to connect to the backend.");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void initializeDashboard();
+    return () => {
+      controller.abort();
+      taskDetailController.current?.abort();
+    };
+  }, [session.access_token]);
 
   function updateField(event) {
     const { name, value } = event.target;

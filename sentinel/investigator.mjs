@@ -1,5 +1,6 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {Annotation,StateGraph,START,END,MemorySaver,interrupt} from '@langchain/langgraph';
+import {createIncidentReport} from './incident-report.mjs';
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 export const digest=hash;
 const now=()=>new Date().toISOString();
@@ -181,5 +182,6 @@ export async function investigate({get,drill=false,onEvent=()=>{},enableAI=true}
  let checkpointCount=0;for await(const _ of graph.getStateHistory(config))checkpointCount++;
  const result={id,createdAt:d.createdAt,status:d.status,detection:d.detection,hypotheses:d.hypotheses,confidence:d.confidence,evidence:Object.values(d.evidence),events:d.events,rootCause:d.status==='diagnosed'?d.hypotheses[0].name:null,explanation:d.status==='diagnosed'?d.hypotheses[0].explanation:d.detection.reason,readOnly:true,aiReview:d.aiReview,approvalPackage:d.approvalPackage,
  graph:{runtime:'@langchain/langgraph',version:'1.8.2',threadId:id,visitedNodes:d.nodes,checkpointCount,checkpointStorage:'MemorySaver (in-process; audit report persisted separately)',status:paused?'interrupted_at_human_approval':'completed',nextNodes:snapshot.next,interrupts:output.__interrupt__||[]}};
+ result.incidentReport=createIncidentReport(result);
  result.integrityDigest=hash(result);return result;
 }

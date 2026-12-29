@@ -20,6 +20,7 @@ test('live local platform and read-only investigator',async t=>{
    const before=JSON.stringify(p.config);
    const result=await api.run(mode==='schema');
    assert.equal(result.status,state);assert.equal(result.rootCause,cause);
+   assert.equal(result.incidentReport.status,state);assert.ok(result.incidentReport.executiveSummary);assert.ok(result.incidentReport.severity.label);assert.ok(result.incidentReport.businessImpact);assert.equal(result.incidentReport.readOnly,true);
    assert.equal(JSON.stringify(p.config),before);
    assert.ok(result.events.length);assert.ok(result.evidence.length);
    for(const e of result.evidence)assert.equal(e.digest,digest(e.data));
@@ -35,6 +36,17 @@ test('live local platform and read-only investigator',async t=>{
    if(state==='normal')assert.ok(!result.graph.visitedNodes.includes('plan'));
    const stored=JSON.parse(await readFile(path.join(dir,result.id+'.json'),'utf8'));assert.equal(stored.integrityDigest,integrityDigest);
    const response=await fetch(url+'/api/reports/'+result.id+'/trace');assert.equal(response.status,200);assert.deepEqual((await response.json()).graph,result.graph);
+   if(['healthy','schema','unknown'].includes(mode)){
+    for(const format of ['markdown','html','pdf','json']){
+     const download=await fetch(url+'/api/reports/'+result.id+'/export/'+format);assert.equal(download.status,200);assert.match(download.headers.get('content-disposition'),new RegExp('\\.'+(format==='markdown'?'md':format)+'"'));
+     if(format==='markdown')assert.match(await download.text(),/Executive summary/);
+     if(format==='html')assert.match(await download.text(),/<!doctype html>/i);
+     if(format==='pdf')assert.ok(Buffer.from(await download.arrayBuffer()).toString('latin1').startsWith('%PDF-'));
+     if(format==='json')assert.equal((await download.json()).status,state);
+    }
+    const answerResponse=await fetch(url+'/api/reports/'+result.id+'/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:'What evidence supports this conclusion?'})});
+    assert.equal(answerResponse.status,200);const answer=await answerResponse.json();assert.equal(answer.mode,'deterministic');assert.ok(answer.answer);assert.ok(answer.evidenceIds.every(id=>result.evidence.some(item=>item.id===id)));
+   }
   });
   await t.test('diagnosis abstains on unavailable evidence',async()=>{p.setMode('schema');for(let i=0;i<5;i++)p.tick();const r=await investigate({get:async tool=>{if(tool==='logs'||tool==='traces')throw Error('Unavailable');return get(tool)},enableAI:false});assert.equal(r.status,'insufficient_evidence');assert.equal(r.approvalPackage,null);assert.ok(r.graph.visitedNodes.includes('recover'));assert.equal(r.graph.status,'completed');});
   await t.test('read-only gateway and telemetry reject writes',async()=>{await assert.rejects(get('config','POST'),/Blocked/);await assert.rejects(get('scenario'),/Blocked/);assert.equal((await fetch(base+'/telemetry/config',{method:'POST'})).status,405);assert.equal((await fetch(url+'/api/remediate',{method:'POST'})).status,404);assert.equal((await fetch(url+'/api/resume',{method:'POST'})).status,404);});

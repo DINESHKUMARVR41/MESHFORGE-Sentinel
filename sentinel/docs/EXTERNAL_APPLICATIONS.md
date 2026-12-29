@@ -7,9 +7,63 @@
 3. Enter a name and an existing **read-only GET** health URL or a landing page you own/are authorized to monitor (example: `http://127.0.0.1:5000/health`).
 4. Optionally enter URLs of existing Prometheus text exposition, structured JSON logs and traces. Leave blank if unavailable. Set a latency threshold. Confirm authorization and click **Test connection**.
 5. If the target responds, click **Connect & monitor**. Up to 12 profiles are supported. Monitoring begins immediately and repeats roughly every 10 seconds while enabled. Pause/resume controls stop/start Sentinel polling only, not the target. A test can show HTTP 5xx while still proving connectivity.
-6. An investigation opens after two consistent abnormal observations. Manual investigation evaluates the latest observed probe and prior probe. Open Workspace to read reports, evidence, audit events, native LangGraph pause, and recommendation if justified. Download report, trace, and approval as JSON.
+6. An investigation opens after two consistent abnormal observations. Manual investigation evaluates the latest observed probe and prior probe. Open Workspace to read the Simple Explanation or Technical Investigation, evidence, audit events, native LangGraph pause, and recommendation if justified. Download the human-readable report as PDF, HTML, or Markdown, or retain JSON for technical integrations.
 
 No code change is necessary for URL health monitoring if the application has a safe existing GET endpoint. Deep root cause diagnosis requires suitable telemetry that the application already exposes or an authorized adapter/observability setup. A bare URL does not expose private logs, infrastructure, or source code. No credentials, token query strings, or authenticated provider-specific connectors are supported in this build. GitHub and the existing shipment-specific workflow remain separate.
+
+## Configure existing telemetry
+
+Sentinel polls configured URLs with bounded HTTP(S) **GET-only** requests. Do not enter credentials, bearer tokens, API keys, or signed query strings in URLs. Use an authorized, read-only endpoint reachable from the local Sentinel process. The endpoint contract is intentionally small:
+
+- Metrics: Prometheus text exposition such as the response from `/metrics`. Sentinel records a bounded allowlisted subset of numeric samples and omits labels. A point-in-time metrics response is context; time-series trends require repeated probes or a metrics history API.
+- Logs: a JSON array, or an object containing a `logs` or `events` array. Relevant fields are `timestamp`, `service` (or `component`), `level` (or `severity`), and `code` (or `errorCode`).
+- Traces: a JSON array, or an object containing a `traces` or `events` array. Relevant fields are `timestamp`, `service`, `status`, `code` (or `errorCode`), and a trace ID when available.
+
+Example normalized log response:
+
+```json
+[
+  {
+    "timestamp": "2026-01-15T10:20:30.000Z",
+    "service": "inventory-store",
+    "level": "error",
+    "code": "STORE_UNAVAILABLE",
+    "traceId": "example-trace-id"
+  }
+]
+```
+
+### Prometheus
+
+1. Instrument the application with an existing Prometheus client/library, or use its existing metrics endpoint.
+2. Verify the endpoint returns Prometheus text exposition, for example `http://service:port/metrics`.
+3. If you also run Prometheus, configure its scrape job for the same application endpoint. A typical scrape target is:
+
+   ```yaml
+   scrape_configs:
+     - job_name: inventory-api
+       metrics_path: /metrics
+       static_configs:
+         - targets: ["inventory-api:8080"]
+   ```
+
+4. Enter the application's reachable, read-only `/metrics` URL in Sentinel. Sentinel reads the target endpoint directly; it is not a PromQL client and does not query a Prometheus server API.
+
+### Loki
+
+Sentinel does **not** call Loki's native API or execute LogQL. If Loki is your log source, have an authorized internal adapter run a fixed, bounded query and expose a read-only JSON GET endpoint using the normalized log fields above. Bound the time range and result count, redact secrets and message bodies, and never accept a user-supplied query or control path. Enter that adapter URL as **Structured JSON log endpoint**.
+
+### OpenTelemetry
+
+Sentinel does **not** accept OTLP or query Jaeger/Tempo/OTel Collector APIs directly. Configure the Collector or your observability backend to export Prometheus-compatible metrics where appropriate. For logs and traces, provide an authorized, read-only adapter that returns the normalized JSON arrays described above, preserving timestamps, service names, severity/status, error codes, and trace IDs. Enter those adapter URLs in the corresponding fields. Do not expose a collector's write/ingest receiver to Sentinel.
+
+If only the health URL is configured, Sentinel can report reachability, HTTP status, observed health checks, and probe duration. It cannot determine an internal root cause from those facts alone; reports will say what evidence is missing and abstain rather than invent a diagnosis.
+
+## Reports and incident assistant
+
+Both the local shipment pipeline and connected applications receive the same report presentation. Simple Explanation and Technical Investigation display actual report data, not generated progress. The technical view distinguishes observed dependency names from topology edges; absent topology is never inferred. Export links provide PDF, standalone HTML, Markdown and the original JSON record.
+
+The assistant answers from the selected report and cites only evidence IDs in that report. It defaults to deterministic responses. If the operator explicitly enables Groq with `ENABLE_GROQ=1` and a key, a bounded report summary and normalized evidence summaries are sent to the configured model for an advisory answer. Do not enable this for sensitive application data without authorization. The assistant has no tool access to monitored systems and cannot resume the graph or execute a recommendation.
 
 ## Worked demo: independent Inventory API
 

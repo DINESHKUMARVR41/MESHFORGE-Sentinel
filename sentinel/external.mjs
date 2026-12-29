@@ -6,6 +6,7 @@ import {randomUUID,createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile,rename,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {Annotation,StateGraph,START,END,MemorySaver,interrupt} from '@langchain/langgraph';
+import {createIncidentReport} from './incident-report.mjs';
 
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const now=()=>new Date().toISOString();
@@ -128,6 +129,7 @@ export async function investigateExternal({profile,probe,prior,read=readEndpoint
  const paused=Boolean(output.__interrupt__?.length)&&snap.next.includes('approval_gate');if(d.approvalPackage&&!paused)throw Error('Approval boundary failed');
  let checkpointCount=0;for await(const _ of graph.getStateHistory(config))checkpointCount++;
  const r={id,createdAt,applicationId:profile.id,applicationName:profile.name,status:d.diagnosis.status,rootCause:d.diagnosis.rootCause,explanation:d.diagnosis.explanation,confidence:{score:d.diagnosis.score,level:d.diagnosis.score?'moderate':'none',method:'Heuristic evidence support; not probability'},detection:{signals:probe.signals,observation:probe},evidence:d.evidence,events:d.events,approvalPackage:d.approvalPackage,readOnly:true,graph:{runtime:'@langchain/langgraph',threadId:id,visitedNodes:d.nodes,checkpointCount,status:paused?'interrupted_at_human_approval':'completed',nextNodes:snap.next,interrupts:output.__interrupt__||[]}};
+ r.incidentReport=createIncidentReport(r,{source:'external',applicationName:profile.name});
  r.integrityDigest=hash(r);return r;
 }
 async function atomic(file,value){const tmp=file+'.'+randomUUID()+'.tmp';await writeFile(tmp,JSON.stringify(value,null,2),{mode:0o600});await rename(tmp,file);}

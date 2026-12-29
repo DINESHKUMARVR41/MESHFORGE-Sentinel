@@ -77,6 +77,7 @@ The test and evaluation scenarios are local and synthetic; they are not a benchm
 - Uses a compiled **LangGraph.js** state graph to coordinate evidence collection, competing hypotheses, counter-evidence, verification, and approval gating.
 - Collects read-only metrics, logs, traces, configuration, changes, topology, and selected code context.
 - Preserves evidence and audit events in local JSON reports.
+- Generates a human-readable report with simple and technical views, an evidence-linked assistant, dependency and metrics visualizations, and PDF, HTML, Markdown, and JSON exports.
 - Includes a recovery drill that interrupts an evidence read and exercises a bounded retry while retaining previously collected evidence.
 - Abstains when evidence is unavailable, contradictory, insufficient, or inconsistent with a supported diagnosis.
 

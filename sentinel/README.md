@@ -21,11 +21,18 @@ Open **Applications** at http://127.0.0.1:8780/#apps. Add a name and an authoriz
 ## Redesigned operations console
 The Sentinel frontend now provides separate Overview, Investigation, Evidence Explorer, Approval Package and Incident History workspaces, with accessible navigation, responsive layout, live canvas charts (selectable 12/24/40-tick window and hover values), evidence search and detail drawers, audit filters, reports and export links. UI motion follows real telemetry and audit events, with reduced-motion support; no animated fake results. The independent fault lab has a matching design, live state and controls. Both remain separate loopback services. The original procurement client is unchanged.
 
+## Human-readable incident reports
+Open an investigation and scroll to **Human-readable incident report**. **Simple Explanation** summarizes the observed behavior, component scope, preliminary severity, confidence, impact limits and next steps. **Technical Investigation** exposes the actual workflow timeline, topology when supplied, measured metric/latency samples, hypothesis checks, evidence details and workflow/approval state. Switch modes at any time.
+
+The report links download PDF, HTML, Markdown or the full JSON record. The incident assistant answers from that report and cites only its evidence IDs. It works deterministically without a model key. If `ENABLE_GROQ=1` and `GROQ_API_KEY` are set, the assistant may use Groq for an advisory answer; connected-application report summaries and normalized evidence are then sent to the configured provider. Do not opt in for sensitive data without authorization. Failed provider calls fall back to a deterministic response and disclose that fallback.
+
+Severity is a preliminary rule-based triage label, confidence is heuristic, and both are explicitly explained in the report. An endpoint-only signal remains an availability observation, not an internal root-cause diagnosis. The LangGraph workflow still interrupts at human approval; there is no report action to resume the graph or execute a recommendation.
+
 ## Demo walkthrough
 1. Start on Healthy, allow 3 ticks or more. Press Investigate now; no incident and no approval package should appear.
 2. Open Fault lab, choose Schema. The operator changes the synthetic producer field. Watch the throughput fall.
 3. Sentinel automatically opens an incident when persistent abnormal metrics are observed. It retrieves the source logs, traces, operating configuration, changes, topology and code excerpts. Compare the supported and unsupported hypotheses.
-4. Download full report JSON, audit trace, and approval package. Notice the state is AWAITING_HUMAN_APPROVAL and there is no execution button or remediation endpoint.
+4. Open **Human-readable incident report**. Compare Simple Explanation and Technical Investigation, inspect evidence and the actual agent timeline, ask the assistant a question, and download PDF/HTML/Markdown/JSON. Review the proposed change, risks, validation, rollback, and AWAITING_HUMAN_APPROVAL state. No execution button or remediation endpoint exists.
 5. Press Recovery drill while an incident is active. This deliberately interrupts the first log retrieval inside the investigation worker; Recovery Specialist retries via the same read-only connector, retaining earlier evidence.
 6. Repeat Storage, Credential, Backlog, and Silent scenarios. Unknown demonstrates abstention. Transient demonstrates rejection of a short drop. Healthy resets the lab (operator only).
 7. Run `npm test` to reproduce the integration suite. Run `node scripts/generate-evaluation.mjs` to regenerate controlled evidence, audit summaries and packages. No private model chain-of-thought is collected.
@@ -44,6 +51,9 @@ For public repos no key is required. In sentinel/.env set `GITHUB_REPO=kajolkcse
 
 ### Prometheus-compatible metrics
 GET http://127.0.0.1:8781/metrics for text exposition of current gauges. A separately installed free Prometheus server can scrape it with the included optional config, but is not required. There is no hosted monitoring subscription. Sentinel's native JSON telemetry and trace IDs are separate from OpenTelemetry (no collector/SDK is bundled).
+
+### Incident report assistant
+The assistant is deterministic and report-grounded by default; no key is required. The optional Groq path is controlled by the same `ENABLE_GROQ=1` and `GROQ_API_KEY` opt-in. For connected applications it sends only the bounded human-readable report context and normalized evidence summaries, not raw log bodies or credentials. These summaries can still disclose operational details. A provider response is advisory, evidence IDs are checked against the report, provider failures are disclosed, and deterministic fallback remains available.
 
 ### Original procurement workflow (optional)
 This remains the pre-existing React/Express/Supabase/Groq application. A navigation link, correction to the example key name, and an optional untested fresh database schema were added. For a fresh Supabase Free project, open https://supabase.com/dashboard, create a Free project, run server/supabase_schema.sql in SQL Editor, copy Project URL and server-only service-role/secret key from Settings > API Keys, and use a publishable/anon key on the frontend. See https://supabase.com/docs/guides/getting-started/api-keys. Use the same Groq Free account key. Existing deployments should retain their existing database and config; do not run a new schema blindly against them. The original app was not end-to-end re-tested and is not needed for Sentinel.

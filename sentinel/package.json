@@ -16,6 +16,7 @@
     "evaluate-external": "node scripts/generate-external-evaluation.mjs"
   },
   "dependencies": {
-    "@langchain/langgraph": "1.8.2"
+    "@langchain/langgraph": "1.8.2",
+    "pdfkit": "^0.21.0"
   }
 }
